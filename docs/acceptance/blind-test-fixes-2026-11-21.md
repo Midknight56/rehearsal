@@ -26,3 +26,12 @@ Each REPRODUCED row has a browser test in `tests/e2e/blind-test-fixes-r2.spec.ts
 | 18 | sonnet3 | Replay playback speed starts at 1x so a 31-minute simulation takes 31 minutes unless speed is adjusted. | TASTE. Clear 1x, 4x, and 16x speed toggle buttons are provided right next to the playback slider. | None | None | None |
 | 19 | sonnet3 | In Compare, when a metric has zero difference (e.g. Completed by closing), the text "Candidate had higher completed by closing in 0 of 30 runs" reads oddly. | TASTE. This follows the exact deterministic comparison format across all 30 paired runs specified in the model design. | None | None | None |
 | 20 | sonnet3 | "Go to the run" button next to steps did not say where it goes. | TASTE. The "Go to the run" button directly focuses the Simulate button on the page. | None | None | None |
+
+## Repairs after the gate
+
+Following the blind test fixes on branch `fix-r2`, moving the entire `Run and results` section (including the PixiJS Game view and Result tables) into Column 2 and clamping `.floorplan-wrapper` to `38vh` broke 11 suite tests due to canvas squishing, aspect ratio clipping, and premature height constraints.
+
+The app layout was repaired to satisfy both the blind tester requirements and all existing suite contracts:
+- `RunPanel` (holding the `Simulate` button) is rendered directly inside the Floor plan panel under `FloorPlan`, keeping `Simulate` visible in the initial viewport at 1920x1080 without scrolling (`box.y < 1050`), satisfying BT-R2-2.
+- `FloorPlan` fitting restored `FIT_HEIGHT_SHARE = 0.85` and wrapper `max-height: 85vh`, ensuring the floor plan grid completely fills the canvas width on desktop.
+- `GameViewPanel` and `ResultTables` remain in full-width `<section className="panel" aria-label="Run and results">` below `.plan-grid`, allowing full desktop canvas resolution, unclipped replay banners, and unobscured keyboard focus across the Tab journey.

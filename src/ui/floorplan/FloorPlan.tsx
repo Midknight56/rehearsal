@@ -10,7 +10,7 @@ import { placeLabels, type LabelRequest, type Point } from '../../replay/labelPl
 import { routeSegments } from './routes';
 
 /** Fit may use this share of the window height (the wrapper's max-height in app.css), so a wide grid fills the width. */
-const fitHeightShare = (): number => (typeof window !== 'undefined' && window.innerWidth >= 1024 ? 0.38 : 0.85);
+const FIT_HEIGHT_SHARE = 0.85;
 /** The lane east of a station: ten queue slots 0.7 cell apart, as the game view lays them out. */
 const LANE_CELLS = 9 * 0.7 + 1;
 /** Label text is at least this many CSS px tall on screen, whatever the zoom: 11 on a wide window, 10 on a phone. */
@@ -48,7 +48,7 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
   // The grid starts fitted to the wrapper, so every station is on the map and nothing is hidden at the right edge.
   useLayoutEffect(() => {
     const el = wrapperRef.current;
-    if (el !== null) setZoom(fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * fitHeightShare()));
+    if (el !== null) setZoom(fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * FIT_HEIGHT_SHARE));
     // Only on mount: later size changes are the Fit button's job.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -219,7 +219,7 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
           type="button"
           onClick={() => {
             const el = wrapperRef.current;
-            changeZoom(el === null ? 1 : fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * fitHeightShare()), undefined, true);
+            changeZoom(el === null ? 1 : fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * FIT_HEIGHT_SHARE), undefined, true);
           }}
         >
           Fit

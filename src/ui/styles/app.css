@@ -832,11 +832,6 @@ dialog::backdrop {
   background: var(--board-deep);
 }
 
-@media (min-width: 1024px) {
-  .floorplan-wrapper {
-    max-height: 38vh;
-  }
-}
 
 .floorplan svg {
   display: block;

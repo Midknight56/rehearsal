@@ -115,19 +115,19 @@ export function PlanScreen({ store, controller, saved }: { store: EditorStore; c
           <section className="panel" aria-labelledby="floor-plan-heading">
             <h2 id="floor-plan-heading">Floor plan</h2>
             <FloorPlan store={store} />
-          </section>
-          <section className="panel" aria-label="Run and results">
             <RunPanel store={store} controller={controller} />
-            {invalid.length === 0 ? null : <p className="field-error" data-testid="results-hidden">{HIDDEN_RESULTS_TEXT}</p>}
-            <div hidden={invalid.length > 0 ? true : undefined}>
-              <GameViewPanel store={store} />
-              <ResultTables store={store} />
-            </div>
           </section>
           <section className="panel" aria-label="Layout"><LayoutPanel store={store} /></section>
           <section className="panel" aria-label="Assumptions"><AssumptionsPanel store={store} /></section>
         </div>
       </div>
+      <section className="panel" aria-label="Run and results">
+        {invalid.length === 0 ? null : <p className="field-error" data-testid="results-hidden">{HIDDEN_RESULTS_TEXT}</p>}
+        <div hidden={invalid.length > 0 ? true : undefined}>
+          <GameViewPanel store={store} />
+          <ResultTables store={store} />
+        </div>
+      </section>
     </main>
     </>
   );
