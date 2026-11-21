@@ -68,8 +68,12 @@ export function LayoutPanel({ store }: { store: EditorStore }): ReactElement {
         })}
       </ul>
       <p className="control-row">
-        <input aria-label="Blocked cell x" inputMode="numeric" value={x} style={{ width: '4em' }} onChange={(e) => setX(e.target.value)} />{' '}
-        <input aria-label="Blocked cell y" inputMode="numeric" value={y} style={{ width: '4em' }} onChange={(e) => setY(e.target.value)} />{' '}
+        <label>
+          x <input aria-label="Blocked cell x" placeholder="x" inputMode="numeric" value={x} style={{ width: '4em' }} onChange={(e) => setX(e.target.value)} />
+        </label>
+        <label>
+          y <input aria-label="Blocked cell y" placeholder="y" inputMode="numeric" value={y} style={{ width: '4em' }} onChange={(e) => setY(e.target.value)} />
+        </label>
         <button type="button" onClick={addCell}>Add cell</button>
         {addError === null ? null : <span className="field-error">{addError}</span>}
       </p>

@@ -100,6 +100,7 @@ export type EditorAction =
   | { type: 'run/cancelling'; runId: number }
   | { type: 'run/finished'; runId: number; outcome: 'complete' | { cancelled: string } | { error: string } }
   | { type: 'run/blocked'; message: string }
+  | { type: 'run/clear-blocked' }
   | { type: 'hash/computed'; tabIndex: number; revision: number; hash: string }
   | { type: 'storage/save-failed'; reason: 'quota' | 'unavailable' | 'limit' }
   | { type: 'storage/save-ok' }

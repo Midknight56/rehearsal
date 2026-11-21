@@ -77,7 +77,7 @@ export function PlanScreen({ store, controller, saved }: { store: EditorStore; c
       <div className="plan-steps">
         <ol aria-label="How to use this page">
           <li>Change the plan in the tables.</li>
-          <li>Activate Simulate, under the tables, to watch one run.</li>
+          <li>Activate Simulate to watch one run.</li>
           <li>Open Compare to test a change.</li>
         </ol>
         <button type="button" onClick={() => focusSimulate()}>Go to the run</button>
@@ -115,13 +115,13 @@ export function PlanScreen({ store, controller, saved }: { store: EditorStore; c
           <section className="panel" aria-labelledby="floor-plan-heading">
             <h2 id="floor-plan-heading">Floor plan</h2>
             <FloorPlan store={store} />
+            <RunPanel store={store} controller={controller} />
           </section>
           <section className="panel" aria-label="Layout"><LayoutPanel store={store} /></section>
           <section className="panel" aria-label="Assumptions"><AssumptionsPanel store={store} /></section>
         </div>
       </div>
       <section className="panel" aria-label="Run and results">
-        <RunPanel store={store} controller={controller} />
         {invalid.length === 0 ? null : <p className="field-error" data-testid="results-hidden">{HIDDEN_RESULTS_TEXT}</p>}
         <div hidden={invalid.length > 0 ? true : undefined}>
           <GameViewPanel store={store} />

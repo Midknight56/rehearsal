@@ -6,13 +6,20 @@ import { STALE_LABEL, resultsStatus } from '../state/selectors';
 import type { EditorStore } from '../state/store';
 import { useEditorState } from '../state/useEditorState';
 import type { RunController } from './controller';
-import { invalidFields, invalidRunMessage } from '../plan/invalidFields';
+import { invalidFields, invalidRunMessage, useInvalidFields } from '../plan/invalidFields';
 
 export function RunPanel({ store, controller }: { store: EditorStore; controller: RunController }): ReactElement {
   const state = useEditorState(store);
   const { run } = state;
   const running = run.status === 'running' || run.status === 'cancelling';
   const waitingForNext = useRef(false);
+  const invalid = useInvalidFields();
+
+  useEffect(() => {
+    if (run.status === 'blocked' && invalid.length === 0 && run.message.includes('Fix the field marked in red')) {
+      store.dispatch({ type: 'run/clear-blocked' });
+    }
+  }, [run, invalid.length, store]);
 
   const startNow = async (): Promise<void> => {
     // A field marked in red holds a value the scenario never took; running now would run the old value.

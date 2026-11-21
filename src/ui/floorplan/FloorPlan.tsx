@@ -163,10 +163,20 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
   }
   for (const station of scenario.stations) {
     const o = cellOrigin(drag !== null && drag.stationId === station.id ? drag.current : station.cell);
+    const left = (drag !== null && drag.stationId === station.id ? drag.current : station.cell)[0] + 1;
+    const laneW = Math.min(layout.cols, left + LANE_CELLS) - left;
     const w = textW(LANE_TEXT);
+    const fitsEast = laneW * CELL_UNITS >= w;
     requests.push({
-      id: `lane:${station.id}`, w, h: lineH,
-      candidates: [{ x: o.x + CELL_UNITS + 3, y: o.y + CELL_UNITS / 2 - lineH / 2 }, { x: o.x + CELL_UNITS + 3, y: o.y + CELL_UNITS + 1 }, { x: o.x + CELL_UNITS + 3, y: o.y - lineH - 1 }],
+      id: `lane:${station.id}`,
+      w,
+      h: lineH,
+      optional: !fitsEast,
+      candidates: [
+        { x: o.x + CELL_UNITS + 3, y: o.y - lineH - 1 },
+        { x: o.x + CELL_UNITS + 3, y: o.y + CELL_UNITS + 1 },
+        { x: o.x + CELL_UNITS + 3, y: o.y + CELL_UNITS / 2 - lineH / 2 },
+      ],
     });
   }
   segments.forEach((segment, i) => {
@@ -180,7 +190,20 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
       candidates: [{ x: mid.x - w / 2, y: mid.y - lineH - 2 }, { x: mid.x - w / 2, y: mid.y + 2 }, { x: mid.x + pad, y: mid.y - lineH / 2 }, { x: mid.x - pad - w, y: mid.y - lineH / 2 }],
     });
   });
-  const spots = placeLabels({ w: width, h: height }, markerBoxes, requests, 1 / zoom);
+  const pathBoxes: { left: number; top: number; right: number; bottom: number }[] = [];
+  for (const segment of segments) {
+    if (segment.kind === 'path') {
+      for (const cell of segment.cells) {
+        pathBoxes.push({
+          left: cell[0] * CELL_UNITS,
+          top: cell[1] * CELL_UNITS + 6,
+          right: (cell[0] + 1) * CELL_UNITS,
+          bottom: (cell[1] + 1) * CELL_UNITS - 6,
+        });
+      }
+    }
+  }
+  const spots = placeLabels({ w: width, h: height }, [...markerBoxes, ...pathBoxes], requests, 1 / zoom);
   /** The text attributes of a placed label: its left edge and baseline in user units, at the screen-constant font size. */
   const at = (id: string): { x: number; y: number; style: { fontSize: number } } => {
     const p = spots.get(id) ?? { x: 0, y: 0 };
@@ -248,7 +271,9 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
               return (
                 <g key={station.id} className="lane" data-lane={station.id}>
                   <rect x={o.x + CELL_UNITS} y={o.y + 1} width={laneW * CELL_UNITS} height={CELL_UNITS - 2} rx="6" />
-                  <text x={at(`lane:${station.id}`).x} y={at(`lane:${station.id}`).y} style={at(`lane:${station.id}`).style}>{LANE_TEXT}</text>
+                  {spots.get(`lane:${station.id}`) === null ? null : (
+                    <text x={at(`lane:${station.id}`).x} y={at(`lane:${station.id}`).y} style={at(`lane:${station.id}`).style}>{LANE_TEXT}</text>
+                  )}
                 </g>
               );
             })}
