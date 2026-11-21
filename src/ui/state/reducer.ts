@@ -255,7 +255,16 @@ function setTab<T>(list: T[], index: number, value: T): T[] {
 
 /** Push one undo entry and install the next scenario (revision + 1). An unchanged scenario returns the same state. */
 function commit(state: EditorState, next: Scenario, options: { keepHash?: boolean; force?: boolean; selection?: EditorState['selection'] } = {}): EditorState {
-  if (options.force !== true && same({ ...next, revision: 0 }, { ...state.scenario, revision: 0 })) return state;
+  if (options.force !== true && same({ ...next, revision: 0 }, { ...state.scenario, revision: 0 })) {
+    if (state.run.status === 'blocked' || state.status.startsWith('Run blocked')) {
+      return {
+        ...state,
+        run: state.run.status === 'blocked' ? { status: 'idle' } : state.run,
+        status: state.status.startsWith('Run blocked') ? '' : state.status,
+      };
+    }
+    return state;
+  }
   const i = state.currentIndex;
   const scenario: Scenario = { ...next, revision: state.scenario.revision + 1 };
   const past = [...(state.past[i] as Scenario[]), state.scenario];
@@ -269,6 +278,8 @@ function commit(state: EditorState, next: Scenario, options: { keepHash?: boolea
     past: setTab(state.past, i, past),
     future: setTab(state.future, i, []),
     selection: options.selection ?? state.selection,
+    run: state.run.status === 'blocked' ? { status: 'idle' } : state.run,
+    status: state.run.status === 'blocked' || state.status.startsWith('Run blocked') ? '' : state.status,
   };
 }
 
@@ -302,6 +313,8 @@ function travel(state: EditorState, direction: 'undo' | 'redo'): EditorState {
     past: setTab(state.past, i, past),
     future: setTab(state.future, i, future),
     selection: selectionAfter(state, scenario),
+    run: state.run.status === 'blocked' ? { status: 'idle' } : state.run,
+    status: state.run.status === 'blocked' || state.status.startsWith('Run blocked') ? '' : state.status,
   };
 }
 
@@ -454,6 +467,13 @@ export function reduce(state: EditorState, action: EditorAction): EditorState {
     }
     case 'run/blocked':
       return { ...state, run: { status: 'blocked', message: action.message } };
+    case 'run/clear-blocked':
+      if (state.run.status !== 'blocked' && !state.status.startsWith('Run blocked')) return state;
+      return {
+        ...state,
+        run: { status: 'idle' },
+        status: state.status.startsWith('Run blocked') ? '' : state.status,
+      };
     case 'hash/computed': {
       const target = state.scenarios[action.tabIndex];
       if (target === undefined || target.revision !== action.revision) return state;

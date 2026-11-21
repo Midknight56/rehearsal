@@ -10,7 +10,7 @@ import { placeLabels, type LabelRequest, type Point } from '../../replay/labelPl
 import { routeSegments } from './routes';
 
 /** Fit may use this share of the window height (the wrapper's max-height in app.css), so a wide grid fills the width. */
-const FIT_HEIGHT_SHARE = 0.85;
+const fitHeightShare = (): number => (typeof window !== 'undefined' && window.innerWidth >= 1024 ? 0.38 : 0.85);
 /** The lane east of a station: ten queue slots 0.7 cell apart, as the game view lays them out. */
 const LANE_CELLS = 9 * 0.7 + 1;
 /** Label text is at least this many CSS px tall on screen, whatever the zoom: 11 on a wide window, 10 on a phone. */
@@ -48,7 +48,7 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
   // The grid starts fitted to the wrapper, so every station is on the map and nothing is hidden at the right edge.
   useLayoutEffect(() => {
     const el = wrapperRef.current;
-    if (el !== null) setZoom(fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * FIT_HEIGHT_SHARE));
+    if (el !== null) setZoom(fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * fitHeightShare()));
     // Only on mount: later size changes are the Fit button's job.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -163,10 +163,20 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
   }
   for (const station of scenario.stations) {
     const o = cellOrigin(drag !== null && drag.stationId === station.id ? drag.current : station.cell);
+    const left = (drag !== null && drag.stationId === station.id ? drag.current : station.cell)[0] + 1;
+    const laneW = Math.min(layout.cols, left + LANE_CELLS) - left;
     const w = textW(LANE_TEXT);
+    const fitsEast = laneW * CELL_UNITS >= w;
     requests.push({
-      id: `lane:${station.id}`, w, h: lineH,
-      candidates: [{ x: o.x + CELL_UNITS + 3, y: o.y + CELL_UNITS / 2 - lineH / 2 }, { x: o.x + CELL_UNITS + 3, y: o.y + CELL_UNITS + 1 }, { x: o.x + CELL_UNITS + 3, y: o.y - lineH - 1 }],
+      id: `lane:${station.id}`,
+      w,
+      h: lineH,
+      optional: !fitsEast,
+      candidates: [
+        { x: o.x + CELL_UNITS + 3, y: o.y - lineH - 1 },
+        { x: o.x + CELL_UNITS + 3, y: o.y + CELL_UNITS + 1 },
+        { x: o.x + CELL_UNITS + 3, y: o.y + CELL_UNITS / 2 - lineH / 2 },
+      ],
     });
   }
   segments.forEach((segment, i) => {
@@ -180,7 +190,20 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
       candidates: [{ x: mid.x - w / 2, y: mid.y - lineH - 2 }, { x: mid.x - w / 2, y: mid.y + 2 }, { x: mid.x + pad, y: mid.y - lineH / 2 }, { x: mid.x - pad - w, y: mid.y - lineH / 2 }],
     });
   });
-  const spots = placeLabels({ w: width, h: height }, markerBoxes, requests, 1 / zoom);
+  const pathBoxes: { left: number; top: number; right: number; bottom: number }[] = [];
+  for (const segment of segments) {
+    if (segment.kind === 'path') {
+      for (const cell of segment.cells) {
+        pathBoxes.push({
+          left: cell[0] * CELL_UNITS,
+          top: cell[1] * CELL_UNITS + 6,
+          right: (cell[0] + 1) * CELL_UNITS,
+          bottom: (cell[1] + 1) * CELL_UNITS - 6,
+        });
+      }
+    }
+  }
+  const spots = placeLabels({ w: width, h: height }, [...markerBoxes, ...pathBoxes], requests, 1 / zoom);
   /** The text attributes of a placed label: its left edge and baseline in user units, at the screen-constant font size. */
   const at = (id: string): { x: number; y: number; style: { fontSize: number } } => {
     const p = spots.get(id) ?? { x: 0, y: 0 };
@@ -196,7 +219,7 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
           type="button"
           onClick={() => {
             const el = wrapperRef.current;
-            changeZoom(el === null ? 1 : fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * FIT_HEIGHT_SHARE), undefined, true);
+            changeZoom(el === null ? 1 : fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * fitHeightShare()), undefined, true);
           }}
         >
           Fit
@@ -248,7 +271,9 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
               return (
                 <g key={station.id} className="lane" data-lane={station.id}>
                   <rect x={o.x + CELL_UNITS} y={o.y + 1} width={laneW * CELL_UNITS} height={CELL_UNITS - 2} rx="6" />
-                  <text x={at(`lane:${station.id}`).x} y={at(`lane:${station.id}`).y} style={at(`lane:${station.id}`).style}>{LANE_TEXT}</text>
+                  {spots.get(`lane:${station.id}`) === null ? null : (
+                    <text x={at(`lane:${station.id}`).x} y={at(`lane:${station.id}`).y} style={at(`lane:${station.id}`).style}>{LANE_TEXT}</text>
+                  )}
                 </g>
               );
             })}

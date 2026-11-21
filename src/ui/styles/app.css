@@ -832,6 +832,12 @@ dialog::backdrop {
   background: var(--board-deep);
 }
 
+@media (min-width: 1024px) {
+  .floorplan-wrapper {
+    max-height: 38vh;
+  }
+}
+
 .floorplan svg {
   display: block;
   touch-action: none;
@@ -1137,6 +1143,7 @@ input[type="range"]::-moz-range-thumb {
     flex-basis: 100%;
   }
 }
+
 /* Blind test fixes, 2026-11-20. The steps at the top of the Plan screen and the plain word help under the tables. */
 /* One row on a wide screen, so the floor plan still starts in the first view; a card of three lines on a phone. */
 .plan-steps {

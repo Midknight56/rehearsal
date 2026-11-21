@@ -440,7 +440,7 @@ function buildHandle(PIXI: typeof import('pixi.js'), app: Application, core: Rep
         id: `station:${s.id}`, w, h,
         candidates: [
           { x: cx, y: sy - h - 2 }, { x: cx, y: sy + cellScreen + 2 },
-          { x: sx + cellScreen + 3, y: sy + cellScreen / 2 - h / 2 }, { x: sx - 3 - w, y: sy + cellScreen / 2 - h / 2 },
+          { x: sx - 3 - w, y: sy + cellScreen / 2 - h / 2 },
         ],
       });
     }
