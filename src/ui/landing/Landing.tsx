@@ -46,7 +46,7 @@ export function Landing(props: { store: EditorStore; saved?: SavedScenarios; fet
     <main className="landing">
       <div className="landing-intro" data-landing-part="intro">
       <h1>Rehearsal</h1>
-      <p>Test a check in line or event layout before the day.</p>
+      <p>For event organisers: test a check in line or event layout before the day.</p>
       <p>A spreadsheet, a floor plan and a game engine, stitched into an event rehearsal.</p>
       <p>Everything runs in this browser.</p>
       </div>

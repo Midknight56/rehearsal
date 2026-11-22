@@ -243,8 +243,13 @@ input[type="file"]::file-selector-button {
   cursor: pointer;
 }
 
-input[aria-invalid="true"] {
+/* A field that holds a refused value: red border and a second ring, so it is not colour alone next to the red message. The field rule above is
+   input:not(...) x4, so this selector repeats the same :not list to be as specific and later. */
+input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="file"])[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
   border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger);
 }
 
 label {
@@ -464,6 +469,12 @@ td input:not([type="radio"]):not([type="checkbox"]) {
   min-height: 2.6em;
   color: var(--ink);
   border-bottom: 1px solid var(--line-soft);
+}
+
+/* An empty status line keeps its room, so a message that appears does not push the page down (a click that is under way would miss its button),
+   but it draws no line, so it does not read as an empty bar. The border stays at 1 px and turns transparent, so nothing moves. */
+#status:empty {
+  border-bottom-color: transparent;
 }
 
 dialog {
@@ -1139,8 +1150,8 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
-/* Blind test fixes, 2026-11-20. The steps at the top of the Plan screen and the plain word help under the tables. */
-/* One row on a wide screen, so the floor plan still starts in the first view; a card of three lines on a phone. */
+/* Blind test fixes, 2026-11-20 and round 4. The three step guide at the top of the Plan screen and the plain word help under the tables. */
+/* One row on a wide screen, so the floor plan still starts in the first view; a card on a phone. Each step is a link to its place. */
 .plan-steps {
   display: flex;
   flex-wrap: wrap;
@@ -1151,8 +1162,9 @@ input[type="range"]::-moz-range-thumb {
 
 .plan-steps ol {
   display: flex;
+  flex: 1 1 24em;
   flex-wrap: wrap;
-  gap: 4px 24px;
+  gap: 12px 24px;
   margin: 0;
   padding: 0;
   list-style-position: inside;
@@ -1161,6 +1173,17 @@ input[type="range"]::-moz-range-thumb {
 
 .plan-steps li {
   margin: 0;
+}
+
+.plan-steps li a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 2px 0;
+  margin-right: 8px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 640px) {
@@ -1173,15 +1196,65 @@ input[type="range"]::-moz-range-thumb {
 
   .plan-steps ol {
     display: block;
+    flex-basis: 100%;
     padding-left: 22px;
     list-style-position: outside;
   }
 
   .plan-steps li {
-    margin: 2px 0;
+    margin: 0 0 12px;
+  }
+
+  .plan-steps li a,
+  .plan-steps li span {
+    display: block;
+    margin-right: 0;
   }
 }
 
+/* The short answer under Simulate (round 4): three numbers and a button to the replay. When a run ends the page scrolls to it, only as
+   far as it takes; the bottom margin keeps it clear of the fixed bar of a phone. */
+.run-result {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--card-highlight);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  scroll-margin-bottom: 24px;
+}
+
+.run-result p {
+  margin: 0 0 8px;
+}
+
+.run-result dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9em, 1fr));
+  gap: 12px 24px;
+  margin: 8px 0 12px;
+}
+
+.run-result dt {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.run-result dd {
+  margin: 2px 0 0;
+  font: 600 20px/1.25 var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .run-result {
+    padding: 12px;
+    scroll-margin-bottom: 88px;
+  }
+
+  .run-result dl {
+    grid-template-columns: 1fr;
+  }
+}
 .column-help {
   margin: 12px 0 0;
   padding-left: 20px;

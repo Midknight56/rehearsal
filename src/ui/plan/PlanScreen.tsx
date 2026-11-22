@@ -99,7 +99,7 @@ export function PlanScreen({ store, controller, saved }: { store: EditorStore; c
       <ImportDialog store={store} />
       <div className="plan-grid">
         <div>
-          <section className="panel" aria-label="Arrivals"><ArrivalsTable store={store} /></section>
+          <section className="panel" id="arrivals-table" aria-label="Arrivals"><ArrivalsTable store={store} /></section>
           <section className="panel" aria-label="Stations"><StationsTable store={store} /></section>
         </div>
         <div>

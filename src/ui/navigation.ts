@@ -72,8 +72,24 @@ export function focusSimulate(): void {
   simulate.scrollIntoView({ block: 'center' });
 }
 
+/** The first step of the guide: the scenario choices, with focus on the one that is open. */
+export function focusScenarioChoices(): void {
+  const current = document.querySelector<HTMLElement>('nav[aria-label="Scenarios"] ul.tabs button[aria-current="true"]') ?? document.querySelector<HTMLElement>('nav[aria-label="Scenarios"] ul.tabs button');
+  if (current === null) return;
+  current.focus();
+  current.scrollIntoView({ block: 'center' });
+}
+
+/** The second step of the guide: the first count field of the Arrivals table. */
+export function focusFirstCount(): void {
+  const field = document.querySelector<HTMLElement>('section[aria-label="Arrivals"] input[aria-label^="count of "]');
+  if (field === null) return;
+  field.focus();
+  field.scrollIntoView({ block: 'center' });
+}
+
 /** Moves focus and scroll to the Game view section heading of the Plan screen; with no run, to the Simulate button. */
-export function focusGameViewSection(store: EditorStore): boolean {
+export function focusGameViewSection(store: EditorStore, behavior: ScrollBehavior = 'auto'): boolean {
   if (!hasRun(store)) {
     store.setStatus(NO_RUN_STATUS);
     focusSimulate();
@@ -82,16 +98,17 @@ export function focusGameViewSection(store: EditorStore): boolean {
   const heading = document.querySelector<HTMLElement>('[data-testid="game-view-panel"] h2');
   if (heading === null) return false;
   if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
-  heading.focus();
-  heading.scrollIntoView({ block: 'start' });
+  // Focus without its own jump, so the one scroll below is the one that can be smooth (and is never smooth under reduced motion).
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: 'start', behavior });
   return true;
 }
 
 /** The Game view tab. */
-export function openGameView(store: EditorStore): void {
+export function openGameView(store: EditorStore, behavior: ScrollBehavior = 'auto'): void {
   setPlanSection('game');
   if (store.getState().screen === 'plan') {
-    if (!focusGameViewSection(store)) requestGameViewFocus();
+    if (!focusGameViewSection(store, behavior)) requestGameViewFocus();
     return;
   }
   requestGameViewFocus();

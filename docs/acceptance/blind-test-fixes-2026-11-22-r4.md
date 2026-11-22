@@ -1,0 +1,60 @@
+# Rehearsal blind test fixes, round 4
+
+Date: 2026-11-22. Work stays in this checkout on `fix-r4`. No commit, no deployment, no package added.
+
+Sources: the Rehearsal sections of the reports in `blind-test/sonnet4a`, `sonnet4b` and `sonnet4c` (outside this repository), their screenshots, and the lead's check of the live app (`blind-test/lead-check-r4`: `re-after-sim2.png`, `verify2.mjs`). The three lead items and the 99,999 report were treated as reproduced and fixed first. Every other item was reproduced here or marked.
+
+How each row was checked: browser tests in `tests/e2e/blind-test-fixes-r4.spec.ts` (headless Chromium, sound muted, one worker) at 1440 x 900, 360 x 640, 390 x 844 and 1920 x 1080, scrolled to the place in a real viewport. Component and store tests are in `tests/ui/blind-test-fixes-r4.test.tsx`. Full page screenshots of the testers were not used to judge overlap. The first screenshots of each check are written by the specs to `test-results/` (not kept in the repository). One-off probes used to read numbers were deleted.
+
+Measurements below were read from headless Chromium on the development machine of this checkout. They are checks of this build, not performance claims.
+
+## Problems
+
+| Tester | Problem | State | Test name | Fix | Files |
+| --- | --- | --- | --- | --- | --- |
+| Lead | After Simulate at 1440 x 900 nothing moves. Only the thin status line says the run is done; replay and results are about 1,750 and 2,470 px further down. | REPRODUCED. Before the fix there was no result card; the page stayed at scroll 44 px after the run (read with the same steps as the lead). | `R4-1 a finished run shows a result card under Simulate and a button to the replay`, `R4-1 the result card keeps 16 px from the screen edge and 12 px from the controls beside it`, `R4-1 reduced motion never asks for smooth scrolling, and allowed motion does` (all four sizes); component tests under `R4-1 the result card under Simulate` | New card named `Result summary` under the Simulate button: mean wait in line, longest line, busiest station, the line `Replication 0, one example run. Scenario results, not a forecast.`, a `Stale, rerun` label when the plan changed, the conditioned mark and note when the run hit the drain cap, `n/a` for an undefined mean. Button `Watch this run` moves focus and view to the Game view heading. When a run ends the page scrolls only as far as the card (nearest), never with focus change. No smooth scroll under the system setting or the Motion toggle `Reduce`; smooth with `Allow`. The card is not a second live region. | `src/ui/run/RunResultCard.tsx` (new), `src/ui/run/RunPanel.tsx`, `src/ui/navigation.ts`, `src/ui/styles/app.css` |
+| Lead, sonnet4c | The Plan page is a wall of tables with no short guide. The existing steps were plain text that linked nowhere. | REPRODUCED. The list had no links. | `R4-2 a three step guide above the tables links each step to its place` (four sizes); `R4-2 the three step guide` (component) | Above the tables: `1 Pick a plan`, `2 Change a number`, `3 Press Simulate`, each a link that moves focus and view to the scenario choices, the first Count field and Simulate. `Go to the run` stays the first stop of the guide. Step 1 keeps its sentence `Choose the plan to edit. To test two plans, open Compare.` The row stays one line at 1280 px, so the floor plan does not move down (see Regressions). | `src/ui/plan/ScenarioTabs.tsx`, `src/ui/plan/PlanScreen.tsx`, `src/ui/navigation.ts`, `src/ui/styles/app.css` |
+| Lead, sonnet4a, sonnet4b, sonnet4c | The first line of the home page says what the app is made of. | REPRODUCED. Two testers called it vague. The line before it already said what the tool does but not for whom. | `R4-3 the first line of the home page says who it is for and what it does` (four sizes); `R4-3 the first line of the home page` (component) | First line: `For event organisers: test a check in line or event layout before the day.` The pitch line, the moving sample and its headline stay. | `src/ui/landing/Landing.tsx` |
+| sonnet4b | A count of 99,999 shows only a thin line at the top, with no mark on the field. | REPRODUCED. The field had `aria-invalid` and the red message beside it, but its border stayed grey (`rgb(94, 122, 110)`): the rule `input[aria-invalid]` is less specific than the field rule `input:not(...)` x4. | `R4-4 a count of 99,999 marks the field red, and the message does not follow to other screens` (four sizes); `R4-4 and R4-5 style rules` (component) | The invalid rule repeats the same `:not` list, so it wins; red border plus a second ring, so colour is not the only cue. | `src/ui/styles/app.css` |
+| sonnet4b | The same line stays on the Compare and Run sheet screens. | REPRODUCED. After the refusal the status read `At most 5,000 attendees in total (got 99,999).` on Compare and on Run sheet. | same test; `R4-4 a refused edit does not follow the person to another screen` (component) | The store remembers when the status text came from a refused edit and clears it when the screen changes. Other messages are kept. The text stays on the Plan screen, where the field is. | `src/ui/state/store.ts` |
+| sonnet4b | The Run sheet still showed old numbers after the 99,999 entry. | NOT REPRODUCED as a fault. The refused value never entered the plan, so the run sheet and results belong to the plan that is open. The leftover message was the misleading part and is fixed above. | none | None. | None |
+| sonnet4a, sonnet4c | A faint empty band sits under the top bar on desktop. | REPRODUCED. The empty status line is 41.6 px tall with a line under it at 1440 and 1920 px, and 0 px on a phone. | `R4-5 the empty status line draws no band and a message does not move the page at 1440x900` and `at 1920x1080`; `R4-4 and R4-5 style rules` | The empty line keeps its room but its line is transparent. Removing its room was tried first and rejected: the room appearing when a message arrived moved the page between mouse down and mouse up, so a click on Simulate after a refused edit was lost (`R3 route warns while typing and clears when corrected` at 1920 x 1080 failed). The test now also checks that a message moves nothing. | `src/ui/styles/app.css` |
+| sonnet4a, sonnet4b | Simulate takes about 4 to 4.5 s (4b: 6 s for the comparison). | NOT REPRODUCED. One headless run here took 222 ms from the click to `Run complete` (120 attendees). The testers' figure includes their own waits and screenshots. | none | None. | None |
+| sonnet4b, sonnet4c | Two `Cancel` buttons are listed with no dialog visible. | NOT REPRODUCED. Both belong to closed `dialog` elements (0 x 0 px, `open` false), so they are not on screen. | none | None. | None |
+| sonnet4b | Game view shows `No replay yet` and a large empty box before Simulate. | TASTE. The box is empty (about 740 x 420 px at 1440 wide) and the sentence beside it says what to do. Hiding it would change the layout of every screen test; no change. | none | None. | None |
+| sonnet4a | Phone: many buttons before the plan (Undo, Redo, Import, Download templates, Open JSON). | TASTE. All are needed on the Plan screen; the guide now sits above them. No change. | none | None. | None |
+| sonnet4a, sonnet4b | Words such as `Route: checkin\|packs`, `Cell (x, y)`, `service mode`, `scenario hash`, `replication`, `p95`, `FIFO` are technical. | TASTE. Plain word help already sits under each table and the assumptions (round 2, row 11). No change. | none | None. | None |
+| sonnet4b | The Simulate button sits under the floor plan while `Go to the run` is at the top, so two buttons look alike. | TASTE. `Go to the run` and the step `Press Simulate` now lead to Simulate. Moving Simulate to the top was decided in round 2. No change. | none | None. | None |
+| sonnet4b | Compare gives no hint what Baseline and Candidate choose. | TASTE. Default picks are set, as decided in round 1 and round 2. No change. | none | None. | None |
+| sonnet4b | Phone floor plan is small (52 percent) and its labels are tiny. | TASTE. Round 3 test `R3 floor plan text is at least 12 screen pixels after Fit` passes; Zoom and Fit are on the panel. No change. | none | None. | None |
+| sonnet4c | The home page `Game view` sample looks live but cannot be changed. | TASTE. The sentence above it says it is a sample and that `Try the community fair` opens the plan to change. No change. | none | None. | None |
+| sonnet4c | The error text appears at the top and next to the field; on a phone the field was off screen (`a3o1.png`). | TASTE. The status line is the one live region the rules require, and the message beside the field is the visible one. The 99,999 fixes above (red field, text gone on other screens) cover what was wrong. No change. | none | None. | None |
+| sonnet4b | One change asked: Simulate at the top and errors beside the field in red. | The red field is fixed above. Simulate stays under the floor plan (see the Simulate row). | none | None. | None |
+
+Items that only praise the app, give scores or describe other apps in the reports are not problems and are not listed.
+
+## Regressions found and repaired while fixing
+
+Found by running the existing browser specs that touch these screens, then repaired in the app, never in the existing tests.
+
+- The first name of the card button was `Go to the replay` and the card group `Run result`. Existing locators match by substring, so `Play` found two buttons and `Run` found two groups (`design-complete`, `follow`, `keyboard-journey`, `reduced-motion`, `replay`, `blind-test-fixes` BT1, `blind-test-fixes-r3`). Renamed to `Watch this run` and `Result summary`.
+- A three step guide with a sentence on every step wrapped to two rows at 1280 px and pushed the floor plan below the first screen, so the drag tests (`editor` dragging packs, `layout-polish` status region) dropped the station on the wrong cell. Steps 2 and 3 are link only; the row is one line again.
+- Removing the status line's room on desktop (see the band row) failed `R3 route warns while typing and clears when corrected` at 1920 x 1080; the room is kept.
+- One step gap of 8 px at phone sizes and one of 8 px at 1440 px were caught by `R4-2` (links must be 12 px apart) and set to 12 px.
+
+## Tests changed
+
+Only two existing assertions changed, because the lead asked for the first line to change: `tests/e2e/blind-test-fixes-r2.spec.ts` (`BT-R2-1`) and `tests/ui/blind-test-fixes-r2.test.tsx` (`Landing shows what the app is for as its first line`) now expect `For event organisers: test a check in line or event layout before the day.` in place of the old first line. Both still check that the pitch line is on the page. No other test, limit, expected value or skip was changed.
+
+`docs/acceptance/img/landing-preview-1920x1080.png` and `landing-preview-360x640.png` were rewritten by the `landing-preview` spec run and now show the new first line.
+
+## Results
+
+Tests that failed first, each for the reason in its row:
+
+- Component and store tests: 10 of 12 failed before the fix (the 2 that passed are guards: the guide was already above the Arrivals table, and a refusal must stay while the person stays on the Plan screen).
+- Browser tests: at least 25 of the 26 `blind-test-fixes-r4` tests failed before the fix (the output was cut after the 25th line; the 26th is the same `R4-5` check at 1920 x 1080). After the first fix, 25 passed and `R4-2` failed on a 8 px gap; fixed, then all passed.
+
+Final commands and exit codes are in `docs/kiro-log.md` (row of 2026-11-22, round 4). The full end to end suite was not run, as asked. The UI suite showed load related 5 s timeouts in some runs (for example `slope-chart`, `properties`, `comparison-store`) and passed in isolation and in a later full run; no failure repeated in the same test twice after a repair.
+
+Model limits stay as written elsewhere: the card and every number in it are scenario results for one seed and one replication, not a forecast. The product was not user tested in this round beyond the blind reports named above.

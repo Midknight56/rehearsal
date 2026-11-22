@@ -7,6 +7,8 @@ import type { EditorStore } from '../state/store';
 import { useEditorState } from '../state/useEditorState';
 import type { RunController } from './controller';
 import { invalidFields, invalidRunMessage, useInvalidFields } from '../plan/invalidFields';
+import { isReducedMotion } from '../game/motion';
+import { RunResultCard } from './RunResultCard';
 
 export function RunPanel({ store, controller }: { store: EditorStore; controller: RunController }): ReactElement {
   const state = useEditorState(store);
@@ -14,6 +16,24 @@ export function RunPanel({ store, controller }: { store: EditorStore; controller
   const running = run.status === 'running' || run.status === 'cancelling';
   const waitingForNext = useRef(false);
   const invalid = useInvalidFields();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const wasRunning = useRef(false);
+
+  // When a run ends the page used to stay put. Bring the result card into view, only as far as it takes (nearest), and with no smooth
+  // scroll under reduced motion. Focus stays on Simulate.
+  useEffect(() => {
+    if (running) {
+      wasRunning.current = true;
+      return;
+    }
+    if (!wasRunning.current) return;
+    wasRunning.current = false;
+    const s = store.getState();
+    if (s.run.status !== 'idle' || s.run.message !== undefined || resultsStatus(s, s.currentIndex) !== 'fresh') return;
+    const card = cardRef.current;
+    if (card === null || typeof card.scrollIntoView !== 'function') return;
+    card.scrollIntoView({ block: 'nearest', behavior: isReducedMotion(s.prefs) ? 'auto' : 'smooth' });
+  }, [running, store]);
 
   useEffect(() => {
     if (run.status === 'blocked' && invalid.length === 0 && run.message.includes('Fix the field marked in red')) {
@@ -56,7 +76,7 @@ export function RunPanel({ store, controller }: { store: EditorStore; controller
 
   const stale = resultsStatus(state, state.currentIndex) === 'stale';
   return (
-    <div className="run-panel" role="group" aria-label="Run">
+    <div className="run-panel" id="run-panel" role="group" aria-label="Run">
       <div className="toolbar">
         <button type="button" className="primary" aria-disabled={running ? 'true' : undefined} onClick={onSimulate}>Simulate</button>
         {running ? <button type="button" onClick={() => controller.cancel()}>Cancel</button> : null}
@@ -67,6 +87,7 @@ export function RunPanel({ store, controller }: { store: EditorStore; controller
       </div>
       {run.status === 'idle' && run.message !== undefined ? <p>{run.message}</p> : null}
       {run.status === 'blocked' ? <p className="field-error">{run.message}</p> : null}
+      <RunResultCard store={store} cardRef={cardRef} />
     </div>
   );
 }

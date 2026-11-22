@@ -15,7 +15,7 @@ test.describe('round 2 blind test fixes', () => {
       await expect(intro).toBeVisible();
       // The first paragraph under h1 says what the app is for in plain words with no dashes
       const firstP = intro.locator('p').first();
-      await expect(firstP).toHaveText('Test a check in line or event layout before the day.');
+      await expect(firstP).toHaveText('For event organisers: test a check in line or event layout before the day.');
       // The pitch line also remains present
       await expect(page.getByText('A spreadsheet, a floor plan and a game engine, stitched into an event rehearsal.')).toBeVisible();
     });

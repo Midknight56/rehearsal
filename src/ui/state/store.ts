@@ -5,7 +5,7 @@ import type { Scenario } from '../../domain/scenario';
 import type { scenarioHash } from '../../domain/hash';
 import type { Prefs } from '../../storage/prefs';
 import { announcement } from './announce';
-import { initialState, reduce } from './reducer';
+import { initialState, reduce, refusal } from './reducer';
 import type { EditorAction, EditorState } from './types';
 
 export type EditorStore = {
@@ -27,6 +27,8 @@ export function createEditorStore(deps: StoreDeps): EditorStore {
     screen: deps.initial === undefined ? 'landing' : 'plan',
   });
   const listeners = new Set<() => void>();
+  /** The status text that a refused edit wrote last, while it is still the status. */
+  let refusedText: string | null = null;
   const pending = new Map<number, number>();
   let cancelHook: () => void = () => undefined;
 
@@ -57,6 +59,13 @@ export function createEditorStore(deps: StoreDeps): EditorStore {
     let next = reduce(prev, action);
     const text = announcement(prev, action, next);
     if (text !== null && text !== next.status) next = reduce(next, { type: 'status/set', text });
+    // A refused edit is announced where the field is. It does not follow the person to Compare or the run sheet, where the field is not.
+    if (text !== null && text === next.status && refusal(prev, action) === text) refusedText = text;
+    else if (next.status !== refusedText) refusedText = null;
+    if (action.type === 'screen/set' && next.screen !== prev.screen && refusedText !== null && next.status === refusedText) {
+      next = reduce(next, { type: 'status/set', text: '' });
+      refusedText = null;
+    }
     if (next === prev) return;
     state = next;
     emit();

@@ -23,7 +23,7 @@ describe('round 2 blind test fixes (unit/component)', () => {
   it('Landing shows what the app is for as its first line', () => {
     const store = makeStore();
     renderWith(store, (s) => <Landing store={s} />);
-    const intro = screen.getByText('Test a check in line or event layout before the day.');
+    const intro = screen.getByText('For event organisers: test a check in line or event layout before the day.');
     expect(intro).toBeTruthy();
     expect(screen.getByText('A spreadsheet, a floor plan and a game engine, stitched into an event rehearsal.')).toBeTruthy();
   });
