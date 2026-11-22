@@ -17,6 +17,8 @@ export function CommitInput(props: {
   label: string;
   value: string;
   onCommit: (text: string) => string | null;
+  /** Check a draft without committing it or adding an undo entry. */
+  validateDraft?: (text: string) => string | null;
   inputMode?: 'text' | 'decimal' | 'numeric';
   width?: string;
   /** wide keeps room for a typical label or route, id for a short identifier. */
@@ -57,7 +59,10 @@ export function CommitInput(props: {
         aria-invalid={error === null ? undefined : true}
         aria-describedby={error === null ? undefined : errorId}
         style={props.width === undefined ? undefined : { width: props.width }}
-        onChange={(e) => setDraft(e.target.value)}
+        onChange={(e) => {
+          setDraft(e.target.value);
+          if (props.validateDraft !== undefined) setError(props.validateDraft(e.target.value));
+        }}
         onKeyDown={(e) => {
           if (e.key === 'Enter') commit();
         }}

@@ -1,0 +1,67 @@
+
+node.exe : [WebServer] (node:13124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Users\adria\AppData\Local\Microsoft\WinGet\Packages\OpenJS.Node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:14956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:44864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[WebServer] (node:48060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:53032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:32564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:3328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:20780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 15 tests using 1 worker
+
+(node:48368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 scenario choices explain that they switch the plan without running a comparison
+[2/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:25:5 › round 3 at 360x640 › R3 route warns while typing and clears when corrected
+[3/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:42:5 › round 3 at 360x640 › R3 viewport toolbar and last controls remain reachable above navigation
+[4/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:74:5 › round 3 at 360x640 › R3 tables use readable phone cards and keep fields inside the screen
+[5/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:93:5 › round 3 at 360x640 › R3 file picker uses the app font and border on landing and Plan
+[6/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 390x844 › R3 scenario choices explain that they switch the plan without running a comparison
+[7/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:25:5 › round 3 at 390x844 › R3 route warns while typing and clears when corrected
+[8/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:42:5 › round 3 at 390x844 › R3 viewport toolbar and last controls remain reachable above navigation
+[9/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:74:5 › round 3 at 390x844 › R3 tables use readable phone cards and keep fields inside the screen
+[10/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:93:5 › round 3 at 390x844 › R3 file picker uses the app font and border on landing and Plan
+[11/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 1920x1080 › R3 scenario choices explain that they switch the plan without running a comparison
+[12/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:25:5 › round 3 at 1920x1080 › R3 route warns while typing and clears when corrected
+[13/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:42:5 › round 3 at 1920x1080 › R3 viewport toolbar and last controls remain reachable above navigation
+[14/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:74:5 › round 3 at 1920x1080 › R3 tables use readable phone cards and keep fields inside the screen
+[15/15] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:93:5 › round 3 at 1920x1080 › R3 file picker uses the app font and border on landing and Plan
+  15 passed (14.1s)

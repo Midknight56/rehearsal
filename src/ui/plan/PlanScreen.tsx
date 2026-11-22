@@ -74,14 +74,6 @@ export function PlanScreen({ store, controller, saved }: { store: EditorStore; c
     </TopBar>
     <main>
       <h1>{state.scenario.title}</h1>
-      <div className="plan-steps">
-        <ol aria-label="How to use this page">
-          <li>Change the plan in the tables.</li>
-          <li>Activate Simulate to watch one run.</li>
-          <li>Open Compare to test a change.</li>
-        </ol>
-        <button type="button" onClick={() => focusSimulate()}>Go to the run</button>
-      </div>
       <ScenarioTabs store={store} />
       <div className="toolbar" role="group" aria-label="Edit">
         <button type="button" aria-disabled={canUndo ? undefined : 'true'} onClick={() => { if (canUndo) store.dispatch({ type: 'undo' }); }}>Undo</button>

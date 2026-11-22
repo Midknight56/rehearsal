@@ -2,11 +2,20 @@
 import type { ReactElement } from 'react';
 import type { EditorStore } from '../state/store';
 import { useEditorState } from '../state/useEditorState';
+import { focusSimulate } from '../navigation';
 
 export function ScenarioTabs({ store }: { store: EditorStore }): ReactElement {
   const state = useEditorState(store);
   return (
     <nav aria-label="Scenarios">
+      <div className="plan-steps">
+        <ol aria-label="How to use this page">
+          <li>Choose the plan to edit. To test two plans, open Compare.</li>
+          <li>Change the plan in the tables.</li>
+          <li>Activate Simulate to watch one run.</li>
+        </ol>
+        <button type="button" onClick={() => focusSimulate()}>Go to the run</button>
+      </div>
       <ul className="tabs">
         {state.scenarios.map((scenario, index) => {
           const key = state.tabKeys[index] ?? scenario.id;

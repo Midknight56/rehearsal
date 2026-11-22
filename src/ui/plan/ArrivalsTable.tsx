@@ -6,6 +6,7 @@ import { parseDecimal, parseWhole } from '../../imports/numbers';
 import { minutesToMs } from '../../imports/units';
 import type { EditorStore } from '../state/store';
 import { useEditorState } from '../state/useEditorState';
+import { refusal } from '../state/reducer';
 import { CommitInput, attempt } from './fields';
 
 const minutes = (ms: number): string => String(ms / 60_000);
@@ -75,6 +76,7 @@ export function ArrivalsTable({ store }: { store: EditorStore }): ReactElement {
                   label={`route of ${c.id}`}
                   size="wide"
                   value={c.route.join('|')}
+                  validateDraft={(t) => refusal(store.getState(), { type: 'cohort/set', id: c.id, patch: { route: t.split('|').map((x) => x.trim()).filter((x) => x !== '') } })}
                   onCommit={(t) => attempt(store, { type: 'cohort/set', id: c.id, patch: { route: t.split('|').map((x) => x.trim()).filter((x) => x !== '') } })}
                 />
               </td>

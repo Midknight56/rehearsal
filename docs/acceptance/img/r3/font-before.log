@@ -1,0 +1,168 @@
+
+node.exe : [WebServer] (node:45780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Users\adria\AppData\Local\Microsoft\WinGet\Packages\OpenJS.Node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+
+[WebServer] (node:6412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[WebServer] (node:44188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:50272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:45260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:51644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 3 tests using 1 worker
+
+(node:53056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/3] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 floor plan text is at least 12 screen pixels after Fit
+  1) [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 floor plan text is at least 12 screen pixels after Fit 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   "the line forms here: 10.00 px",
+    +   "the line forms here: 10.00 px",
+    +   "In: 10.00 px",
+    +   "Out: 10.00 px",
+    +   "5 m · 4.2 s: 10.00 px",
+    +   "12 m · 10.0 s: 10.00 px",
+    +   "21 m · 17.5 s: 10.00 px",
+    +   "1: 3.75 px",
+    +   "2: 3.75 px",
+    +   "Check-in desk: 10.00 px",
+    +   "Welcome packs: 10.00 px",
+    + ]
+
+      23 |         });
+      24 |       });
+    > 25 |       expect(small).toEqual([]);
+         |                     ^
+      26 |     });
+      27 |
+      28 |     test('R3 scenario choices explain that they switch the plan without running a comparison', async ({ page }, testInfo) => {
+        at D:\Projects\kiroween\rehearsal\tests\e2e\blind-test-fixes-r3.spec.ts:25:21
+
+    Error Context: test-results\blind-test-fixes-r3-round--02254--12-screen-pixels-after-Fit-chromium\error-context.md
+
+
+
+
+(node:48652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2/3] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 390x844 › R3 floor plan text is at least 12 screen pixels after Fit
+  2) [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 390x844 › R3 floor plan text is at least 12 screen pixels after Fit 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   "the line forms here: 10.00 px",
+    +   "the line forms here: 10.00 px",
+    +   "In: 10.00 px",
+    +   "Out: 10.00 px",
+    +   "5 m · 4.2 s: 10.00 px",
+    +   "12 m · 10.0 s: 10.00 px",
+    +   "21 m · 17.5 s: 10.00 px",
+    +   "1: 4.13 px",
+    +   "2: 4.13 px",
+    +   "Check-in desk: 10.00 px",
+    +   "Welcome packs: 10.00 px",
+    + ]
+
+      23 |         });
+      24 |       });
+    > 25 |       expect(small).toEqual([]);
+         |                     ^
+      26 |     });
+      27 |
+      28 |     test('R3 scenario choices explain that they switch the plan without running a comparison', async ({ page }, testInfo) => {
+        at D:\Projects\kiroween\rehearsal\tests\e2e\blind-test-fixes-r3.spec.ts:25:21
+
+    Error Context: test-results\blind-test-fixes-r3-round--adb51--12-screen-pixels-after-Fit-chromium\error-context.md
+
+
+(node:24076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[3/3] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 1920x1080 › R3 floor plan text is at least 12 screen pixels after Fit
+  3) [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 1920x1080 › R3 floor plan text is at least 12 screen pixels after Fit 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   "the line forms here: 11.00 px",
+    +   "the line forms here: 11.00 px",
+    +   "In: 11.00 px",
+    +   "Out: 11.00 px",
+    +   "5 m · 4.2 s: 11.00 px",
+    +   "12 m · 10.0 s: 11.00 px",
+    +   "21 m · 17.5 s: 11.00 px",
+    +   "1: 9.47 px",
+    +   "2: 9.47 px",
+    +   "Check-in desk: 11.00 px",
+    +   "Welcome packs: 11.00 px",
+    + ]
+
+      23 |         });
+      24 |       });
+    > 25 |       expect(small).toEqual([]);
+         |                     ^
+      26 |     });
+      27 |
+      28 |     test('R3 scenario choices explain that they switch the plan without running a comparison', async ({ page }, testInfo) => {
+        at D:\Projects\kiroween\rehearsal\tests\e2e\blind-test-fixes-r3.spec.ts:25:21
+
+    Error Context: test-results\blind-test-fixes-r3-round--4eb62--12-screen-pixels-after-Fit-chromium\error-context.md
+
+
+  3 failed
+    [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 floor plan text is at least 12 screen pixels after Fit 
+    [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 390x844 › R3 floor plan text is at least 12 screen pixels after Fit 
+    [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 1920x1080 › R3 floor plan text is at least 12 screen pixels after Fit 

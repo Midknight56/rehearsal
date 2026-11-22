@@ -1,0 +1,164 @@
+
+node.exe : [WebServer] (node:43448) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Users\adria\AppData\Local\Microsoft\WinGet\Packages\OpenJS.Node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:48272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:31516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:52160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:38520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:13260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:49972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 12 tests using 1 worker
+
+(node:40384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 route warns while typing and clears when corrected
+  1) [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 route warns while typing and clears when corrected 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('textbox', { name: 'route of doors', exact: true })
+    Expected: "true"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('textbox', { name: 'route of doors', exact: true }) with timeout 5000ms
+      - waiting for getByRole('textbox', { name: 'route of doors', exact: true })
+        14 × locator resolved to <input type="text" class="wide" inputmode="text" aria-label="route of doors" value="invalid|station|xyz!@#$"/>
+           - unexpected value "null"
+
+
+      17 |       await route.fill('invalid|station|xyz!@#$');
+      18 |       await expect(route).toBeFocused();
+    > 19 |       await expect(route).toHaveAttribute('aria-invalid', 'true');
+         |                           ^
+      20 |       await expect(page.locator(`#${await route.getAttribute('aria-describedby')}`)).toHaveText('Station "invalid" is not defined.');
+      21 |       await page.getByRole('button', { name: 'Simulate', exact: true }).click();
+      22 |       await expect(page.getByRole('status')).toContainText('Run blocked');
+        at D:\Projects\kiroween\rehearsal\tests\e2e\blind-test-fixes-r3.spec.ts:19:27
+
+    Error Context: test-results\blind-test-fixes-r3-round--a0660-g-and-clears-when-corrected-chromium\error-context.md
+
+
+
+
+(node:51468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:31:5 › round 3 at 360x640 › R3 viewport toolbar and last controls remain reachable above navigation
+[3/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:63:5 › round 3 at 360x640 › R3 tables use readable phone cards and keep fields inside the screen
+[4/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:82:5 › round 3 at 360x640 › R3 file picker uses the app font and border on landing and Plan
+[5/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 390x844 › R3 route warns while typing and clears when corrected
+  2) [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 390x844 › R3 route warns while typing and clears when corrected 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('textbox', { name: 'route of doors', exact: true })
+    Expected: "true"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('textbox', { name: 'route of doors', exact: true }) with timeout 5000ms
+      - waiting for getByRole('textbox', { name: 'route of doors', exact: true })
+        14 × locator resolved to <input type="text" class="wide" inputmode="text" aria-label="route of doors" value="invalid|station|xyz!@#$"/>
+           - unexpected value "null"
+
+
+      17 |       await route.fill('invalid|station|xyz!@#$');
+      18 |       await expect(route).toBeFocused();
+    > 19 |       await expect(route).toHaveAttribute('aria-invalid', 'true');
+         |                           ^
+      20 |       await expect(page.locator(`#${await route.getAttribute('aria-describedby')}`)).toHaveText('Station "invalid" is not defined.');
+      21 |       await page.getByRole('button', { name: 'Simulate', exact: true }).click();
+      22 |       await expect(page.getByRole('status')).toContainText('Run blocked');
+        at D:\Projects\kiroween\rehearsal\tests\e2e\blind-test-fixes-r3.spec.ts:19:27
+
+    Error Context: test-results\blind-test-fixes-r3-round--1ed40-g-and-clears-when-corrected-chromium\error-context.md
+
+
+(node:43664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[6/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:31:5 › round 3 at 390x844 › R3 viewport toolbar and last controls remain reachable above navigation
+[7/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:63:5 › round 3 at 390x844 › R3 tables use readable phone cards and keep fields inside the screen
+[8/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:82:5 › round 3 at 390x844 › R3 file picker uses the app font and border on landing and Plan
+[9/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 1920x1080 › R3 route warns while typing and clears when corrected
+  3) [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 1920x1080 › R3 route warns while typing and clears when corrected 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('textbox', { name: 'route of doors', exact: true })
+    Expected: "true"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('textbox', { name: 'route of doors', exact: true }) with timeout 5000ms
+      - waiting for getByRole('textbox', { name: 'route of doors', exact: true })
+        14 × locator resolved to <input type="text" class="wide" inputmode="text" aria-label="route of doors" value="invalid|station|xyz!@#$"/>
+           - unexpected value "null"
+
+
+      17 |       await route.fill('invalid|station|xyz!@#$');
+      18 |       await expect(route).toBeFocused();
+    > 19 |       await expect(route).toHaveAttribute('aria-invalid', 'true');
+         |                           ^
+      20 |       await expect(page.locator(`#${await route.getAttribute('aria-describedby')}`)).toHaveText('Station "invalid" is not defined.');
+      21 |       await page.getByRole('button', { name: 'Simulate', exact: true }).click();
+      22 |       await expect(page.getByRole('status')).toContainText('Run blocked');
+        at D:\Projects\kiroween\rehearsal\tests\e2e\blind-test-fixes-r3.spec.ts:19:27
+
+    Error Context: test-results\blind-test-fixes-r3-round--731dc-g-and-clears-when-corrected-chromium\error-context.md
+
+
+(node:44340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[10/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:31:5 › round 3 at 1920x1080 › R3 viewport toolbar and last controls remain reachable above navigation
+[11/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:63:5 › round 3 at 1920x1080 › R3 tables use readable phone cards and keep fields inside the screen
+[12/12] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:82:5 › round 3 at 1920x1080 › R3 file picker uses the app font and border on landing and Plan
+  3 failed
+    [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 route warns while typing and clears when corrected 
+    [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 390x844 › R3 route warns while typing and clears when corrected 
+    [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 1920x1080 › R3 route warns while typing and clears when corrected 
+  9 passed (29.8s)
