@@ -14,6 +14,7 @@ export default defineConfig({
     ...devices['Desktop Chrome'],
     baseURL: TEST_URL,
     headless: true,
+    launchOptions: { args: ['--mute-audio'] },
     viewport: { width: 1280, height: 720 },
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],

@@ -91,8 +91,8 @@ const STROKE_PX = 2.5;
 const PATH_DOT_PX = 2;
 const PATH_DOT_GAP_PX = 7;
 const MAX_PATH_LABELS = 24;
-/** Floor label size in canvas CSS px: at least 11 on the wide canvas and 10 on the phone canvas (these are one larger). */
-const labelPxFor = (canvasWidth: number): number => (canvasWidth < 480 ? 11 : 12);
+/** Floor label size in canvas CSS px, kept readable on every screen. */
+const LABEL_PX = 12;
 const LANE_ALPHA = 0.09;
 const EYES_FROM_PX = 18;
 const GHOST_LOOK = lookOf('baseline');
@@ -222,7 +222,7 @@ function buildHandle(PIXI: typeof import('pixi.js'), app: Application, core: Rep
   const look = new Map<Graphics, string>();
   let gateLabels: Text[] = [];
   let markerBoxes: { text: string; left: number; top: number; right: number; bottom: number }[] = [];
-  const followLabel = new PIXI.Text({ text: '', style: { fontSize: 11, fill: COLOUR.ink, fontFamily: '"DM Mono", ui-monospace, monospace', fontWeight: '500' } });
+  const followLabel = new PIXI.Text({ text: '', style: { fontSize: LABEL_PX, fill: COLOUR.ink, fontFamily: '"DM Mono", ui-monospace, monospace', fontWeight: '500' } });
   followLabel.visible = false;
   layers.labels.addChild(followLabel);
   let spritesDrawn = 0;
@@ -314,14 +314,14 @@ function buildHandle(PIXI: typeof import('pixi.js'), app: Application, core: Rep
     snapNext = true;
     pulseStartMs = null;
     for (const t of [...stationLabels.values(), ...badgeTexts.values(), ...ghostBadgeTexts.values(), ...gateLabels, ...pathLabels.map((p) => p.text)]) t.destroy();
-    stationLabels = new Map(input.stations.map((s) => [s.id, makeText(s.label, 11)]));
-    badgeTexts = new Map([...input.stations.map((s) => s.id), 'entrance'].map((id) => [id, makeText('', 11)]));
-    ghostBadgeTexts = new Map([...input.stations.map((s) => s.id), 'entrance'].map((id) => [id, makeText('', 11)]));
-    gateLabels = [makeText('In', 10), makeText('Out', 10)];
+    stationLabels = new Map(input.stations.map((s) => [s.id, makeText(s.label, LABEL_PX)]));
+    badgeTexts = new Map([...input.stations.map((s) => s.id), 'entrance'].map((id) => [id, makeText('', LABEL_PX)]));
+    ghostBadgeTexts = new Map([...input.stations.map((s) => s.id), 'entrance'].map((id) => [id, makeText('', LABEL_PX)]));
+    gateLabels = [makeText('In', LABEL_PX), makeText('Out', LABEL_PX)];
     // Walking paths carry their distance: one label for each path the trace walks (the first 24 at most).
     const walked = [...(core.state().index?.paths.values() ?? [])].filter((p) => p.cells.length >= 2).slice(0, MAX_PATH_LABELS);
     pathLabels = walked.map((p) => {
-      const text = makeText(`${String(Math.round(p.distanceM * 10) / 10)} m`, 10);
+      const text = makeText(`${String(Math.round(p.distanceM * 10) / 10)} m`, LABEL_PX);
       text.style.fill = COLOUR.muted;
       return { text, cells: p.cells as [number, number][] };
     });
@@ -408,7 +408,7 @@ function buildHandle(PIXI: typeof import('pixi.js'), app: Application, core: Rep
     g.rect(x0 + WALL_PX / 2, y0 + WALL_PX / 2, floorW - WALL_PX, floorH - WALL_PX).stroke(chalkStroke(WALL_PX, COLOUR.ink));
 
     // The In and Out doors, the stations and their labels. Marker boxes are the obstacles of the label placement.
-    const px = labelPxFor(width);
+    const px = LABEL_PX;
     const markers: { text: string; left: number; top: number; right: number; bottom: number }[] = [];
     const requests: LabelRequest[] = [];
     const sizeOf = (t: Text): { w: number; h: number } => {

@@ -13,8 +13,8 @@ import { routeSegments } from './routes';
 const FIT_HEIGHT_SHARE = 0.85;
 /** The lane east of a station: ten queue slots 0.7 cell apart, as the game view lays them out. */
 const LANE_CELLS = 9 * 0.7 + 1;
-/** Label text is at least this many CSS px tall on screen, whatever the zoom: 11 on a wide window, 10 on a phone. */
-const labelPx = (): number => (window.innerWidth < 480 ? 10 : 11);
+/** Label text stays at least 12 CSS px on screen, whatever the zoom. */
+const LABEL_PX = 12;
 const LANE_TEXT = 'the line forms here';
 
 export const FLOOR_PLAN_KEY_HELP =
@@ -135,9 +135,9 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
   const entrance = cellOrigin(layout.entrance);
   const exit = cellOrigin(layout.exit);
 
-  // Labels are placed in user units with a font that is labelPx() CSS px on screen (never below the 8 unit base), clear of the
+  // Labels are placed in user units with a font that is LABEL_PX CSS px on screen (never below the 8 unit base), clear of the
   // markers and of each other. Widths are estimated at 0.6 em a character, a little wider than the bundled font.
-  const fontUnits = Math.max(8, labelPx() / zoom);
+  const fontUnits = Math.max(8, LABEL_PX / zoom);
   const lineH = fontUnits * 1.3;
   const textW = (s: string): number => s.length * fontUnits * 0.6 + 2;
   const pad = 3 / zoom;
@@ -329,7 +329,7 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
                 onPointerDown={handlers.onMarkerPointerDown}
               >
                 <rect x={origin.x + 1} y={origin.y + 1} width={CELL_UNITS - 2} height={CELL_UNITS - 2} rx="3" filter="url(#chalk-rough)" />
-                <text x={origin.x + CELL_UNITS / 2} y={origin.y + 11} textAnchor="middle" className="marker-glyph">{station.servers}</text>
+                {fontUnits > CELL_UNITS - 2 ? null : <text x={origin.x + CELL_UNITS / 2} y={origin.y + CELL_UNITS / 2 + fontUnits * 0.35} style={{ fontSize: fontUnits }} textAnchor="middle" className="marker-glyph">{station.servers}</text>}
               </g>
             );
           })}

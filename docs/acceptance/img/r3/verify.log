@@ -1,0 +1,150 @@
+
+> rehearsal@0.1.0 verify
+> npm run typecheck && npm run test:model && npm run test:ui && npm run build
+
+
+> rehearsal@0.1.0 typecheck
+> tsc --noEmit
+
+
+> rehearsal@0.1.0 test:model
+> vitest run --passWithNoTests
+
+
+ RUN  v5.0.5 D:/Projects/kiroween/rehearsal
+
+summaryBytes harbor-hall=8759 ten-stations=20525
+
+ Test Files  39 passed | 1 skipped (40)
+      Tests  303 passed | 1 skipped (304)
+   Start at  19:06:26
+   Duration  3.95s (tests 61%, transform 19%, import 17%, worker 3%)
+
+
+> rehearsal@0.1.0 test:ui
+> vitest run --config vitest.ui.config.ts --passWithNoTests
+
+
+ RUN  v5.0.5 D:/Projects/kiroween/rehearsal
+
+node.exe : Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+At line:1 char:1
++ & "C:\Users\adria\AppData\Local\Microsoft\WinGet\Packages\OpenJS.Node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Not implemented...vas npm package:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+
+ Test Files  51 passed (51)
+      Tests  556 passed (556)
+   Start at  19:06:30
+   Duration  19.09s (environment 69%, import 16%, tests 13%, transform 2%)
+
+    Isolate  51 workers spawned · ~4.88s startup each (spawn + environment, per file)
+             at least ~3.15s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> rehearsal@0.1.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 966 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                    0.48 kB │ gzip:   0.30 kB
+dist/assets/dm-mono-latin-400-normal--0xN8mdc.woff                11.21 kB
+dist/assets/dm-mono-latin-500-normal-CN8Miw6E.woff                11.24 kB
+dist/assets/dm-mono-latin-400-normal-4GdczIuU.woff2               14.82 kB
+dist/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2               14.98 kB
+dist/assets/zilla-slab-latin-700-normal-C8aaVMsA.woff             21.64 kB
+dist/assets/zilla-slab-latin-600-normal-iLPAhCz6.woff             21.92 kB
+dist/assets/schibsted-grotesk-latin-400-normal-DPhJBilQ.woff2     24.34 kB
+dist/assets/schibsted-grotesk-latin-700-normal-BkH0uJ1o.woff2     25.14 kB
+dist/assets/schibsted-grotesk-latin-600-normal-Czv9Obfv.woff2     25.18 kB
+dist/assets/schibsted-grotesk-latin-500-normal-rf9C4Thp.woff2     25.22 kB
+dist/assets/zilla-slab-latin-700-normal-CEKI1vVu.woff2            26.10 kB
+dist/assets/zilla-slab-latin-600-normal-BRgn6X7z.woff2            26.47 kB
+dist/assets/schibsted-grotesk-latin-400-normal-BkiRe4WW.woff      29.92 kB
+dist/assets/schibsted-grotesk-latin-700-normal-Dz-okVa0.woff      30.76 kB
+dist/assets/schibsted-grotesk-latin-500-normal-Ba39e-CX.woff      30.80 kB
+dist/assets/schibsted-grotesk-latin-600-normal-BieE9YjJ.woff      30.87 kB
+dist/assets/simulation.worker-C1v93p0x.js                        126.52 kB
+dist/assets/index-B5p7PtCc.css                                    22.02 kB │ gzip:   5.51 kB
+dist/assets/BitmapFont-BWK-VfI1.js                                 0.04 kB │ gzip:   0.06 kB
+dist/assets/WebGLRenderer-DCaR5tyi.js                              0.04 kB │ gzip:   0.06 kB
+dist/assets/CanvasRenderer-hMHqZo6X.js                             0.04 kB │ gzip:   0.06 kB
+dist/assets/WebGPURenderer-DeGhXHPD.js                             0.04 kB │ gzip:   0.06 kB
+dist/assets/webworkerAll-RA1ftnRY.js                               0.05 kB │ gzip:   0.06 kB
+dist/assets/init-37ArHbOD.js                                       0.15 kB │ gzip:   0.13 kB
+dist/assets/browserAll-Dxz4Lmv4.js                                 0.30 kB │ gzip:   0.21 kB
+dist/assets/getTextureBatchBindGroup-Dx-34DbU.js                   0.34 kB │ gzip:   0.26 kB
+dist/assets/rolldown-runtime-XKyaHtl9.js                           0.72 kB │ gzip:   0.42 kB
+dist/assets/xlsx-D4703xAP.js                                       0.94 kB │ gzip:   0.52 kB
+dist/assets/Cache-gKa08GIB.js                                      1.09 kB │ gzip:   0.55 kB
+dist/assets/csv-BR_Zpypp.js                                        1.41 kB │ gzip:   0.71 kB
+dist/assets/printable-comparison-DkFZQYRP.js                       3.75 kB │ gzip:   1.48 kB
+dist/assets/canvasUtils-CJVoz9dz.js                                6.01 kB │ gzip:   2.03 kB
+dist/assets/getTexelRangeRects-DOqvIPVQ.js                        11.35 kB │ gzip:   2.99 kB
+dist/assets/GCManagedHash-DqTalRIj.js                             19.74 kB │ gzip:   6.40 kB
+dist/assets/Filter-Y5GyjgJB.js                                    42.18 kB │ gzip:  12.13 kB
+dist/assets/RenderTargetSystem-CMlDLOdL.js                        59.36 kB │ gzip:  16.78 kB
+dist/assets/GraphicsContext-B0OeuuCU.js                           62.20 kB │ gzip:  20.87 kB
+dist/assets/Geometry-BzptyfQc.js                                  70.94 kB │ gzip:  23.05 kB
+dist/assets/lib-BLI0xRyy.js                                      637.92 kB │ gzip: 179.84 kB
+dist/assets/index-CfS_qF3H.js                                  1,036.17 kB │ gzip: 328.95 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 351ms

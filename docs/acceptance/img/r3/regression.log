@@ -1,0 +1,111 @@
+
+node.exe : [WebServer] (node:31732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Users\adria\AppData\Local\Microsoft\WinGet\Packages\OpenJS.Node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:10728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+
+[WebServer] (node:35168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:45940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:17964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:47304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:15804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[WebServer] (node:51224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 59 tests using 1 worker
+
+(node:17600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/59] [chromium] › tests\e2e\acceptance-shots.spec.ts:12:1 › screenshot: the drag of packs to (12,7)
+[2/59] [chromium] › tests\e2e\acceptance-shots.spec.ts:24:1 › screenshot: the blocked-route message
+[3/59] [chromium] › tests\e2e\acceptance-shots.spec.ts:37:1 › screenshot: the sprite-cap banner
+[4/59] [chromium] › tests\e2e\acceptance-shots.spec.ts:53:3 › reduced motion › screenshot: the control order with reduced motion
+[5/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:12:5 › round 2 blind test fixes › first line on first screen (haiku2, sonnet2, sonnet3) › BT-R2-1 the first line on the first screen says what the app is for
+[6/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:27:5 › round 2 blind test fixes › Simulate button near top of Plan page (haiku2, sonnet2, sonnet3) › BT-R2-2 Simulate button is visible near the top of the Plan page without scrolling
+[7/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:42:5 › round 2 blind test fixes › Run blocked banner clears once fault is fixed (sonnet3) › BT-R2-3 fixing a blocked route clears the Run blocked banner
+[8/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:61:5 › round 2 blind test fixes › Run blocked banner clears once fault is fixed (sonnet3) › BT-R2-4 fixing an invalid field clears the Run blocked banner
+[9/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:83:5 › round 2 blind test fixes › floor plan labels do not overlap paths or station icons (haiku2) › BT-R2-5 floor plan labels do not overlap station icons or walking paths
+[10/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:146:5 › round 2 blind test fixes › Blocked cells input visible labels (sonnet2) › BT-R2-6 Blocked cells Add cell inputs have visible placeholders for sighted users
+[11/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 floor plan text is at least 12 screen pixels after Fit
+[12/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:28:5 › round 3 at 360x640 › R3 scenario choices explain that they switch the plan without running a comparison
+[13/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:40:5 › round 3 at 360x640 › R3 route warns while typing and clears when corrected
+[14/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:58:5 › round 3 at 360x640 › R3 viewport toolbar and last controls remain reachable above navigation
+[15/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:90:5 › round 3 at 360x640 › R3 tables use readable phone cards and keep fields inside the screen
+[16/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:109:5 › round 3 at 360x640 › R3 file picker uses the app font and border on landing and Plan
+[17/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 390x844 › R3 floor plan text is at least 12 screen pixels after Fit
+[18/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:28:5 › round 3 at 390x844 › R3 scenario choices explain that they switch the plan without running a comparison
+[19/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:40:5 › round 3 at 390x844 › R3 route warns while typing and clears when corrected
+[20/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:58:5 › round 3 at 390x844 › R3 viewport toolbar and last controls remain reachable above navigation
+[21/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:90:5 › round 3 at 390x844 › R3 tables use readable phone cards and keep fields inside the screen
+[22/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:109:5 › round 3 at 390x844 › R3 file picker uses the app font and border on landing and Plan
+[23/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 1920x1080 › R3 floor plan text is at least 12 screen pixels after Fit
+[24/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:28:5 › round 3 at 1920x1080 › R3 scenario choices explain that they switch the plan without running a comparison
+[25/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:40:5 › round 3 at 1920x1080 › R3 route warns while typing and clears when corrected
+[26/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:58:5 › round 3 at 1920x1080 › R3 viewport toolbar and last controls remain reachable above navigation
+[27/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:90:5 › round 3 at 1920x1080 › R3 tables use readable phone cards and keep fields inside the screen
+[28/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:109:5 › round 3 at 1920x1080 › R3 file picker uses the app font and border on landing and Plan
+[29/59] [chromium] › tests\e2e\design-fixes.spec.ts:81:5 › design fixes at 1920x1080 › 1. no word of the run sheet is split across lines
+[30/59] [chromium] › tests\e2e\design-fixes.spec.ts:88:5 › design fixes at 1920x1080 › 2. every station label, the entrance and the exit lie inside the canvas after Fit
+[31/59] [chromium] › tests\e2e\design-fixes.spec.ts:102:5 › design fixes at 1920x1080 › 3. Compare numbers stay with their unit and the large value fits its card
+[32/59] [chromium] › tests\e2e\design-fixes.spec.ts:126:5 › design fixes at 1920x1080 › 5. no two text labels of the Compare slope chart overlap and each lies inside the chart
+[33/59] [chromium] › tests\e2e\design-fixes.spec.ts:146:5 › design fixes at 1920x1080 › 6. Plan floor plan labels are readable, inside the plan and clear of each other and of the markers after Fit
+[34/59] [chromium] › tests\e2e\design-fixes.spec.ts:169:5 › design fixes at 1920x1080 › 7. Game view labels are readable, inside the canvas and clear of each other and of the markers after Fit
+[35/59] [chromium] › tests\e2e\design-fixes.spec.ts:81:5 › design fixes at 360x640 › 1. no word of the run sheet is split across lines
+[36/59] [chromium] › tests\e2e\design-fixes.spec.ts:88:5 › design fixes at 360x640 › 2. every station label, the entrance and the exit lie inside the canvas after Fit
+[37/59] [chromium] › tests\e2e\design-fixes.spec.ts:102:5 › design fixes at 360x640 › 3. Compare numbers stay with their unit and the large value fits its card
+[38/59] [chromium] › tests\e2e\design-fixes.spec.ts:126:5 › design fixes at 360x640 › 5. no two text labels of the Compare slope chart overlap and each lies inside the chart
+[39/59] [chromium] › tests\e2e\design-fixes.spec.ts:146:5 › design fixes at 360x640 › 6. Plan floor plan labels are readable, inside the plan and clear of each other and of the markers after Fit
+[40/59] [chromium] › tests\e2e\design-fixes.spec.ts:169:5 › design fixes at 360x640 › 7. Game view labels are readable, inside the canvas and clear of each other and of the markers after Fit
+[41/59] [chromium] › tests\e2e\design-fixes.spec.ts:181:7 › design fixes at 360x640 › 4. the gap between the top bar and the first heading is at most 24 px
+[42/59] [chromium] › tests\e2e\editor.spec.ts:20:3 › 3.2 to 3.4 moving a station (matrix row 15) › dragging packs to (12,7) updates the inputs and announces it
+[43/59] [chromium] › tests\e2e\editor.spec.ts:27:3 › 3.2 to 3.4 moving a station (matrix row 15) › typing (12,7) moves the marker
+[44/59] [chromium] › tests\e2e\editor.spec.ts:35:3 › 3.2 to 3.4 moving a station (matrix row 15) › ArrowUp moves the selected station exactly one cell
+[45/59] [chromium] › tests\e2e\editor.spec.ts:54:5 › 3.5 refusals › typing (16, 21) shows "Cell (16, 21) is blocked." and keeps the typed values
+[46/59] [chromium] › tests\e2e\editor.spec.ts:54:5 › 3.5 refusals › typing (45, 12) shows "Cell (45, 12) is outside the 40 × 24 grid." and keeps the typed values
+[47/59] [chromium] › tests\e2e\editor.spec.ts:54:5 › 3.5 refusals › typing (0, 12) shows "Cell (0, 12) is the entrance." and keeps the typed values
+[48/59] [chromium] › tests\e2e\editor.spec.ts:54:5 › 3.5 refusals › typing (0, 4) shows "Cell (0, 4) is the exit." and keeps the typed values
+[49/59] [chromium] › tests\e2e\editor.spec.ts:54:5 › 3.5 refusals › typing (10, 12) shows "Cell (10, 12) is used by Check-in desk." and keeps the typed values
+[50/59] [chromium] › tests\e2e\editor.spec.ts:68:3 › 3.6 delete guard (matrix row 15) › deleting a routed station is refused with the exact text and nothing changes
+[51/59] [chromium] › tests\e2e\editor.spec.ts:80:3 › 3.7 Escape › clears a station selection to the cell cursor so the arrows move the cursor
+[52/59] [chromium] › tests\e2e\editor.spec.ts:92:3 › 4.1 undo and redo › three moves, three undos, three redos
+[53/59] [chromium] › tests\e2e\editor.spec.ts:107:3 › 4.3 stale label (matrix row 17, stale portion; task 9) › Stale, rerun appears after an edit and goes after undo
+[54/59] [chromium] › tests\e2e\layout-polish.spec.ts:65:3 › layout polish at 1280 px › 1. the status region covers no input or button
+[55/59] [chromium] › tests\e2e\layout-polish.spec.ts:87:3 › layout polish at 1280 px › 2. every text input in the Arrivals and Stations tables shows its whole value
+[56/59] [chromium] › tests\e2e\layout-polish.spec.ts:97:3 › layout polish at 1280 px › 3. the Arrivals table lies inside its panel
+[57/59] [chromium] › tests\e2e\layout-polish.spec.ts:111:3 › layout polish at 1280 px › 4. after Fit the floor plan grid fills the canvas width
+[58/59] [chromium] › tests\e2e\layout-polish.spec.ts:124:3 › layout polish at 1280 px › 5. the game view shows the whole floor and Find attendee leaves the camera alone
+[59/59] [chromium] › tests\e2e\layout-polish.spec.ts:163:3 › layout polish at 1280 px › 6. blocked cells are listed as rectangles, one Remove each, one undo entry per removal
+  59 passed (43.5s)

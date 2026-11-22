@@ -1,0 +1,150 @@
+
+node.exe : [WebServer] (node:47792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Users\adria\AppData\Local\Microsoft\WinGet\Packages\OpenJS.Node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:46120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:21320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:48660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:16868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:50368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 3 tests using 1 worker
+
+(node:32908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/3] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 scenario choices explain that they switch the plan without running a comparison
+  1) [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 scenario choices explain that they switch the plan without running a comparison 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('navigation', { name: 'Scenarios', exact: true })
+    Expected substring: "Choose the plan to edit. To test two plans, open Compare."
+    Received string:    "Harbor Hall Community Fair: baselineHarbor Hall Community Fair: extra check-in staffHarbor Hall Community Fair: shorter walking route"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('navigation', { name: 'Scenarios', exact: true }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Scenarios', exact: true })
+        14 × locator resolved to <nav aria-label="Scenarios">…</nav>
+           - unexpected value "Harbor Hall Community Fair: baselineHarbor Hall Community Fair: extra check-in staffHarbor Hall Community Fair: shorter walking route"
+
+
+      15 |       await openFair(page);
+      16 |       const choices = page.getByRole('navigation', { name: 'Scenarios', exact: true });
+    > 17 |       await expect(choices).toContainText('Choose the plan to edit. To test two plans, open Compare.');
+         |                             ^
+      18 |       await choices.getByTestId('scenario-tab-plus-one-checkin').click();
+      19 |       await expect(page.getByRole('heading', { name: 'Harbor Hall Community Fair: extra check-in staff', exact: true })).toBeVisible();
+      20 |       await expect(page.getByRole('textbox', { name: 'servers of checkin', exact: true })).toHaveValue('2');
+        at D:\Projects\kiroween\rehearsal\tests\e2e\blind-test-fixes-r3.spec.ts:17:29
+
+    Error Context: test-results\blind-test-fixes-r3-round--a1d32-ithout-running-a-comparison-chromium\error-context.md
+
+
+
+
+(node:32112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2/3] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 390x844 › R3 scenario choices explain that they switch the plan without running a comparison
+  2) [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 390x844 › R3 scenario choices explain that they switch the plan without running a comparison 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('navigation', { name: 'Scenarios', exact: true })
+    Expected substring: "Choose the plan to edit. To test two plans, open Compare."
+    Received string:    "Harbor Hall Community Fair: baselineHarbor Hall Community Fair: extra check-in staffHarbor Hall Community Fair: shorter walking route"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('navigation', { name: 'Scenarios', exact: true }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Scenarios', exact: true })
+        14 × locator resolved to <nav aria-label="Scenarios">…</nav>
+           - unexpected value "Harbor Hall Community Fair: baselineHarbor Hall Community Fair: extra check-in staffHarbor Hall Community Fair: shorter walking route"
+
+
+      15 |       await openFair(page);
+      16 |       const choices = page.getByRole('navigation', { name: 'Scenarios', exact: true });
+    > 17 |       await expect(choices).toContainText('Choose the plan to edit. To test two plans, open Compare.');
+         |                             ^
+      18 |       await choices.getByTestId('scenario-tab-plus-one-checkin').click();
+      19 |       await expect(page.getByRole('heading', { name: 'Harbor Hall Community Fair: extra check-in staff', exact: true })).toBeVisible();
+      20 |       await expect(page.getByRole('textbox', { name: 'servers of checkin', exact: true })).toHaveValue('2');
+        at D:\Projects\kiroween\rehearsal\tests\e2e\blind-test-fixes-r3.spec.ts:17:29
+
+    Error Context: test-results\blind-test-fixes-r3-round--411e6-ithout-running-a-comparison-chromium\error-context.md
+
+
+(node:44644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[3/3] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 1920x1080 › R3 scenario choices explain that they switch the plan without running a comparison
+  3) [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 1920x1080 › R3 scenario choices explain that they switch the plan without running a comparison 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('navigation', { name: 'Scenarios', exact: true })
+    Expected substring: "Choose the plan to edit. To test two plans, open Compare."
+    Received string:    "Harbor Hall Community Fair: baselineHarbor Hall Community Fair: extra check-in staffHarbor Hall Community Fair: shorter walking route"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('navigation', { name: 'Scenarios', exact: true }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Scenarios', exact: true })
+        14 × locator resolved to <nav aria-label="Scenarios">…</nav>
+           - unexpected value "Harbor Hall Community Fair: baselineHarbor Hall Community Fair: extra check-in staffHarbor Hall Community Fair: shorter walking route"
+
+
+      15 |       await openFair(page);
+      16 |       const choices = page.getByRole('navigation', { name: 'Scenarios', exact: true });
+    > 17 |       await expect(choices).toContainText('Choose the plan to edit. To test two plans, open Compare.');
+         |                             ^
+      18 |       await choices.getByTestId('scenario-tab-plus-one-checkin').click();
+      19 |       await expect(page.getByRole('heading', { name: 'Harbor Hall Community Fair: extra check-in staff', exact: true })).toBeVisible();
+      20 |       await expect(page.getByRole('textbox', { name: 'servers of checkin', exact: true })).toHaveValue('2');
+        at D:\Projects\kiroween\rehearsal\tests\e2e\blind-test-fixes-r3.spec.ts:17:29
+
+    Error Context: test-results\blind-test-fixes-r3-round--b2742-ithout-running-a-comparison-chromium\error-context.md
+
+
+  3 failed
+    [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 scenario choices explain that they switch the plan without running a comparison 
+    [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 390x844 › R3 scenario choices explain that they switch the plan without running a comparison 
+    [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 1920x1080 › R3 scenario choices explain that they switch the plan without running a comparison 
