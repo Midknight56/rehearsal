@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rehearsal-import-review",
+  "version": "0.1.0",
+  "description": "Preview a workbook import against a saved Rehearsal plan. See which settings would change and which cells need attention.",
+  "author": {
+    "name": "Rehearsal"
+  },
+  "keywords": ["workbook import", "import review", "spreadsheet changes", "saved formula value", "workbook preview", "imported staffing"],
+  "license": "MIT"
+}

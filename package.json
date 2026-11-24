@@ -14,6 +14,7 @@
     "test:e2e": "playwright test",
     "test:video": "playwright test --config playwright.video.config.ts",
     "build": "vite build",
+    "build:power": "vite build --config tools/power-import-review/vite.config.ts",
     "verify": "npm run typecheck && npm run test:model && npm run test:ui && npm run build"
   },
   "dependencies": {
