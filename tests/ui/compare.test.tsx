@@ -155,7 +155,7 @@ describe('12.3 cancelled, failed and stale', () => {
     const { store } = await mount({ delayMs: 5 });
     pickPlusOne();
     fireEvent.click(screen.getByTestId('run-comparison'));
-    await waitFor(() => expect(status()).toMatch(/^Running paired replications: \d+ of 62$/));
+    await waitFor(() => expect(status()).toMatch(/^Running paired runs: \d+ of 30$/));
     fireEvent.click(screen.getByRole('button', { name: 'Cancel comparison' }));
     await waitFor(() => expect(status()).toBe('Comparison cancelled.'), { timeout: 30_000 });
     expect(store.getState().status).toBe('Comparison cancelled.');

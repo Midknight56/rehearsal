@@ -49,8 +49,15 @@ export function ImportDialog({ store, deps }: { store: EditorStore; deps?: Parti
       if (typeof dialog.close === 'function') dialog.close();
       else dialog.removeAttribute('open');
     }
-    if (!open) chosen.current = { arrivals: null, stations: null, workbook: null };
+    // The inputs start empty every time: a file left in an input would show its name while Apply says to choose a file, and choosing
+    // the same file again would not fire a change.
+    chosen.current = { arrivals: null, stations: null, workbook: null };
+    clearInputs();
   }, [open]);
+
+  const clearInputs = (): void => {
+    for (const input of Object.values(inputs.current)) if (input !== null) input.value = '';
+  };
 
   const read = async (): Promise<void> => {
     const { arrivals, stations, workbook } = chosen.current;
@@ -98,6 +105,7 @@ export function ImportDialog({ store, deps }: { store: EditorStore; deps?: Parti
     const sources = preview.source.kind === 'xlsx' ? [preview.source.name] : preview.source.files.map((f) => f.name);
     const imported = { cohorts: preview.arrivals?.length ?? 0, stations: preview.stations?.length ?? 0 };
     store.dispatch({ type: 'import/apply', candidate: preview.candidate, sources, imported });
+    clearInputs();
     const target = preview.arrivals !== null ? 'Arrivals' : 'Stations';
     setTimeout(() => focusFirstControl(target), 0);
   };
@@ -112,6 +120,8 @@ export function ImportDialog({ store, deps }: { store: EditorStore; deps?: Parti
       ref={dialogRef}
       aria-labelledby="import-heading"
       onCancel={(e) => {
+        // Chromium fires a bubbling cancel event on a file input when its picker is dismissed; only the dialog's own cancel (Escape) closes it.
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         store.dispatch({ type: 'import/close' });
       }}

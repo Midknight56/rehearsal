@@ -38,6 +38,8 @@ export function PlanScreen({ store, controller, saved }: { store: EditorStore; c
       if (takePendingGameViewFocus()) focusSimulate();
     }
   }, [store]);
+  // A field keeps its own draft and its error. Keyed by the tab, the fields of another scenario start from that scenario's stored values.
+  const tabKey = state.tabKeys[state.currentIndex] ?? state.scenario.id;
   const canUndo = (state.past[state.currentIndex]?.length ?? 0) > 0;
   const canRedo = (state.future[state.currentIndex]?.length ?? 0) > 0;
 
@@ -99,8 +101,8 @@ export function PlanScreen({ store, controller, saved }: { store: EditorStore; c
       <ImportDialog store={store} />
       <div className="plan-grid">
         <div>
-          <section className="panel" id="arrivals-table" aria-label="Arrivals"><ArrivalsTable store={store} /></section>
-          <section className="panel" aria-label="Stations"><StationsTable store={store} /></section>
+          <section className="panel" id="arrivals-table" aria-label="Arrivals"><ArrivalsTable key={tabKey} store={store} /></section>
+          <section className="panel" aria-label="Stations"><StationsTable key={tabKey} store={store} /></section>
         </div>
         <div>
           {/* After the tables in DOM and Tab order, beside them on screen, so a drag starts in the first viewport. */}
@@ -109,8 +111,8 @@ export function PlanScreen({ store, controller, saved }: { store: EditorStore; c
             <FloorPlan store={store} />
             <RunPanel store={store} controller={controller} />
           </section>
-          <section className="panel" aria-label="Layout"><LayoutPanel store={store} /></section>
-          <section className="panel" aria-label="Assumptions"><AssumptionsPanel store={store} /></section>
+          <section className="panel" aria-label="Layout"><LayoutPanel key={tabKey} store={store} /></section>
+          <section className="panel" aria-label="Assumptions"><AssumptionsPanel key={tabKey} store={store} /></section>
         </div>
       </div>
       <section className="panel" aria-label="Run and results">

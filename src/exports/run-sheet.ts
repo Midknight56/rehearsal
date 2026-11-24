@@ -133,10 +133,13 @@ const table = (spec: { title: string; columns: readonly string[] }, rows: RunShe
 const section = (id: string, heading: string | null, ...parts: string[]): string =>
   [`<section id="${id}">`, heading === null ? '' : el('h2', heading), ...parts, '</section>'].filter((line) => line !== '').join('\n');
 
-/** The one-page run sheet as a complete HTML document, plus the model it was rendered from. Reads no clock. */
+/**
+ * The one-page run sheet as a complete HTML document, plus the model it was rendered from. Reads no clock.
+ * esults is the Results line the screen shows (src/ui/print/resultsLine.ts); the saved file carries the same line in the same place.
+ */
 export function renderRunSheet(
   scenario: Scenario,
-  options: { generatedAt: string; scenarioHash: string },
+  options: { generatedAt: string; scenarioHash: string; results?: string },
 ): { html: string; model: RunSheetModel } {
   const model: RunSheetModel = { ...buildRunSheetModel(scenario, options.scenarioHash), generatedAt: options.generatedAt };
   const heading = runSheetHeading(model);
@@ -148,6 +151,7 @@ export function renderRunSheet(
     section('segments', RUN_SHEET_TABLES.segments.title, table(RUN_SHEET_TABLES.segments, segmentRows(model))),
     section('walking', RUN_SHEET_TABLES.walking.title, table(RUN_SHEET_TABLES.walking, walkingRows(model))),
     section('staff-hours', null, el('p', staffHoursLine(model))),
+    ...(options.results === undefined ? [] : [el('p', options.results)]),
     section(
       'assumptions',
       ASSUMPTIONS_TITLE,

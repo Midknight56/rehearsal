@@ -82,7 +82,7 @@ export type EditorAction =
   | { type: 'layout/resize'; cols: number; rows: number }
   | { type: 'settings/set'; patch: Partial<Pick<Scenario, 'title' | 'horizonMs' | 'walkSpeedMps' | 'baseSeed' | 'notes'>> }
   | { type: 'import/apply'; candidate: Scenario; sources: string[]; imported?: { cohorts: number; stations: number } }
-  | { type: 'scenario/open'; scenario: Scenario }
+  | { type: 'scenario/open'; scenario: Scenario; /** The canonical hash of scenario, when the caller has it: a saved scenario with this id and this hash is the same scenario. */ hash?: string }
   | { type: 'workspace/load'; scenarios: Scenario[]; tabKeys: TabKey[] }
   | { type: 'import/open' }
   | { type: 'import/close' }

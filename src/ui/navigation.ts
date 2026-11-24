@@ -20,6 +20,16 @@ export function setPlanSection(next: PlanSection): void {
   emit();
 }
 
+export function getPlanSection(): PlanSection {
+  return section;
+}
+
+/** Calls back after the Plan section changes (Plan or Game view); returns the way to stop. */
+export function subscribePlanSection(callback: () => void): () => void {
+  listeners.add(callback);
+  return () => listeners.delete(callback);
+}
+
 export function usePlanSection(): PlanSection {
   return useSyncExternalStore(
     (cb) => {

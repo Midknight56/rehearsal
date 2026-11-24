@@ -37,12 +37,12 @@ describe('runPairedComparison, Harbor Hall baseline against the extra desk (row 
     expect(client.runs[2]!.replications).toEqual([0]);
   });
 
-  it('reports progress from (0, 62) to (62, 62) without decreasing', () => {
-    expect(progress[0]).toEqual([0, 62]);
-    expect(progress.at(-1)).toEqual([62, 62]);
-    expect(progress).toHaveLength(63);
+  it('reports completed paired runs from (0, 30) to (30, 30) without decreasing', () => {
+    expect(progress[0]).toEqual([0, 30]);
+    expect(progress.at(-1)).toEqual([30, 30]);
+    expect(progress).toHaveLength(31);
     for (let i = 1; i < progress.length; i += 1) expect(progress[i]![0]).toBeGreaterThanOrEqual(progress[i - 1]![0]);
-    expect(progress.every(([, total]) => total === 62)).toBe(true);
+    expect(progress.every(([, total]) => total === 30)).toBe(true);
   });
 
   it('holds 30 + 30 results in order with one seed and one model version', () => {
@@ -124,7 +124,7 @@ describe('runPairedComparison, cancel and failure', () => {
     const client = createInProcessClient();
     const handle = runPairedComparison(client, harborPlusOne.baseline, harborPlusOne.candidate, {
       onProgress: (done) => {
-        if (done === 31) handle.cancel();
+        if (done === 1) handle.cancel();
       },
     });
     const outcome = await handle.done;

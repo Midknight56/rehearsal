@@ -24,8 +24,6 @@ export type ReplicateHandle = { done: Promise<ReplicateOutcome>; cancel(): void 
 
 const CANCELLED = { status: 'cancelled', message: 'Comparison cancelled.' } as const;
 const RANGE_MESSAGE = `Replication must be between 0 and ${REPLICATIONS - 1}.`;
-/** 30 + 30 untraced replications and one traced replication on each side. */
-const TOTAL_STEPS = 2 * REPLICATIONS + 2;
 
 const defaultClock: RunnerClock = { now: () => performance.now(), isoNow: () => new Date().toISOString() };
 const fail = (code: ComparisonErrorCode, message: string): { status: 'error'; code: ComparisonErrorCode; message: string } => ({ status: 'error', code, message });
@@ -90,25 +88,39 @@ export function runPairedComparison(client: SimulationClient, baseline: Scenario
     const baselineHash = await scenarioHash(a.scenario);
     const candidateHash = await scenarioHash(b.scenario);
 
-    // The worker throttles its own progress messages, so progress is counted from each delivered result.
-    let finished = 0;
-    options.onProgress?.(0, TOTAL_STEPS);
-    const tick = (): void => {
-      finished += 1;
-      options.onProgress?.(finished, TOTAL_STEPS);
+    // The worker throttles its own progress messages, so progress is counted from each delivered result. The unit is the paired run:
+    // replication i is complete once both plans have its result. The two traced replay runs are not counted.
+    let baselineDone = 0;
+    let candidateDone = 0;
+    let pairsDone = 0;
+    options.onProgress?.(0, REPLICATIONS);
+    const report = (): void => {
+      const pairs = Math.min(baselineDone, candidateDone);
+      if (pairs === pairsDone) return;
+      pairsDone = pairs;
+      options.onProgress?.(pairs, REPLICATIONS);
     };
+    const tickBaseline = (): void => {
+      baselineDone += 1;
+      report();
+    };
+    const tickCandidate = (): void => {
+      candidateDone += 1;
+      report();
+    };
+    const tickReplay = (): void => undefined;
 
     const started = clock.now();
-    const untracedBaseline = await sequence.run(a.scenario, [...REPLICATION_INDICES], false, tick);
+    const untracedBaseline = await sequence.run(a.scenario, [...REPLICATION_INDICES], false, tickBaseline);
     if (!untracedBaseline.ok) return untracedBaseline.outcome;
-    const untracedCandidate = await sequence.run(b.scenario, [...REPLICATION_INDICES], false, tick);
+    const untracedCandidate = await sequence.run(b.scenario, [...REPLICATION_INDICES], false, tickCandidate);
     if (!untracedCandidate.ok) return untracedCandidate.outcome;
     const pairedMs = clock.now() - started;
 
     const replayStarted = clock.now();
-    const tracedBaseline = await sequence.run(a.scenario, [replay], true, tick);
+    const tracedBaseline = await sequence.run(a.scenario, [replay], true, tickReplay);
     if (!tracedBaseline.ok) return tracedBaseline.outcome;
-    const tracedCandidate = await sequence.run(b.scenario, [replay], true, tick);
+    const tracedCandidate = await sequence.run(b.scenario, [replay], true, tickReplay);
     if (!tracedCandidate.ok) return tracedCandidate.outcome;
     const replayMs = clock.now() - replayStarted;
 

@@ -20,7 +20,7 @@ describe('labels', () => {
   it('renders each template exactly', () => {
     expect(replayLabel(0)).toBe('Replay of replication 0, one example run');
     expect(replayLabel(7)).toBe('Replay of replication 7, one example run');
-    expect(progressText(12, 62)).toBe('Running paired replications: 12 of 62');
+    expect(progressText(12, 30)).toBe('Running paired runs: 12 of 30');
     expect(loadingReplicationText(7)).toBe('Loading replication 7…');
     expect(timingText(1234)).toBe('30 paired runs took 1.2 s on this device');
     expect(restoredSummaryText('2026-11-20T12:00:00.000Z')).toBe('Saved summary from 2026-11-20; rerun to see replications and the replay');

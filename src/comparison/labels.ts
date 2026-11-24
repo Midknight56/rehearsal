@@ -17,7 +17,7 @@ export function replayLabel(r: number): string {
   return `Replay of replication ${r}, one example run`;
 }
 export function progressText(done: number, total: number): string {
-  return `Running paired replications: ${done} of ${total}`;
+  return `Running paired runs: ${done} of ${total}`;
 }
 export function loadingReplicationText(r: number): string {
   return `Loading replication ${r}…`;

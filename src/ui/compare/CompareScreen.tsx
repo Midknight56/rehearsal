@@ -3,6 +3,7 @@
 // nothing: every number comes from the Comparison and every sentence from src/comparison/labels.ts.
 import { useMemo, useState, type ReactElement } from 'react';
 import { STALE_TEXT, RANGE_LABEL, saveErrorText, timingText } from '../../comparison/labels';
+import { sameCohorts } from '../../comparison/population';
 import { REPLICATIONS } from '../../comparison/replications';
 import { toComparisonSummary } from '../../comparison/summary';
 import { browserStorage } from '../../storage/browser';
@@ -17,6 +18,7 @@ import { useEditorState } from '../state/useEditorState';
 import { ChangeList } from './ChangeList';
 import { ExportControls } from './ExportControls';
 import { MetricCard } from './MetricCard';
+import { ModelLimits } from './ModelLimits';
 import { PickScenarios } from './PickScenarios';
 import { ReplicateSelect } from './ReplicateSelect';
 import { StationTable } from './StationTable';
@@ -32,13 +34,20 @@ import { compareStatusText, isCompareStale } from './status';
 type Props = { store: EditorStore; controller: CompareController; storage?: Storage | null; saved?: SavedScenarios; createView?: typeof createGameView };
 
 /** Plain words for the terms of this screen, shown beside the headline. */
-export const COMPARE_HELP: readonly (readonly [string, string])[] = [
-  ['Baseline and candidate', 'the baseline is the plan you start from; the candidate is the changed copy. The list above says what changed.'],
-  ['A paired run', `each of the ${REPLICATIONS} runs gives the baseline and the candidate the same simulated attendees and the same random draws, so the two results of a pair differ only by the changes listed.`],
-  ['Mean change', `the candidate minus the baseline, averaged over the ${REPLICATIONS} pairs. A minus sign means the candidate is lower.`],
-  [`The range, ${RANGE_LABEL}`, `the middle of the ${REPLICATIONS} pair differences, from the 10th to the 90th percentile. It shows how much the change moved from run to run.`],
-  ['p95', 'the time that 95 of every 100 attendees stayed within; the slowest 5 waited longer.'],
-];
+export const COMPARE_HELP: readonly (readonly [string, string])[] = compareHelp(true);
+
+/** The help items. The paired-run item says the guests are the same only when both plans have the same cohorts. */
+export function compareHelp(sameGuests: boolean): readonly (readonly [string, string])[] {
+  return [
+    ['Baseline and candidate', 'the baseline is the plan you start from; the candidate is the changed copy. The list above says what changed.'],
+    sameGuests
+      ? ['A paired run', `each of the ${REPLICATIONS} runs gives the baseline and the candidate the same simulated attendees and the same random draws, so the two results of a pair differ only by the changes listed.`]
+      : ['A paired run', `each of the ${REPLICATIONS} runs gives the baseline and the candidate the same random draws, but the two plans have different arrivals, so the change in wait also reflects the different number of people, not only the changes listed.`],
+    ['Mean change', `the candidate minus the baseline, averaged over the ${REPLICATIONS} pairs. A minus sign means the candidate is lower.`],
+    [`The range, ${RANGE_LABEL}`, `the middle of the ${REPLICATIONS} pair differences, from the 10th to the 90th percentile. It shows how much the change moved from run to run.`],
+    ['p95', 'the time that 95 of every 100 attendees stayed within; the slowest 5 waited longer.'],
+  ];
+}
 
 export function CompareScreen({ store, controller, storage, saved: savedProp, createView }: Props): ReactElement {
   const state = useEditorState(store);
@@ -59,6 +68,8 @@ export function CompareScreen({ store, controller, storage, saved: savedProp, cr
     return metric === undefined ? null : metric.differences.map((d) => ({ replication: d.replication, baselineMs: d.baseline, candidateMs: d.candidate }));
   }, [comparison]);
 
+  // The restored summary has no scenarios to compare, so it keeps the default words.
+  const sameGuests = comparison === null ? true : sameCohorts(comparison.baselineScenario, comparison.candidateScenario);
   const equalPicks = compare.baselineKey === compare.candidateKey;
   const runBlocked = compare.running || compare.loadingReplication !== null || equalPicks;
   const ghost = useMemo<GhostProps | undefined>(
@@ -145,11 +156,11 @@ export function CompareScreen({ store, controller, storage, saved: savedProp, cr
               </section>
             )}
             <ul className="column-help" aria-label="How to read this comparison">
-              {COMPARE_HELP.map(([term, text]) => (
+              {compareHelp(sameGuests).map(([term, text]) => (
                 <li key={term}><strong>{term}</strong>{`: ${text}`}</li>
               ))}
             </ul>
-            {slopePairs === null ? null : <SlopeChart pairs={slopePairs} />}
+            {slopePairs === null ? null : <SlopeChart pairs={slopePairs} sameGuests={sameGuests} />}
             {comparison === null ? null : (
               <div className="toolbar">
                 <ReplicateSelect
@@ -175,6 +186,7 @@ export function CompareScreen({ store, controller, storage, saved: savedProp, cr
             <section className="panel" aria-label="Stations">
               <StationTable view={view} />
             </section>
+            <ModelLimits />
             <p className="muted">{timingText(view.timing.pairedMs)}</p>
             <div className="toolbar">
               <button type="button" data-testid="save-scenario" onClick={() => void onSave()}>Save</button>

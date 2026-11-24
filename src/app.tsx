@@ -6,6 +6,7 @@ import { scenarioHash } from './domain/hash';
 import { createPathCache, describeNode } from './spatial/path-cache';
 import { browserStorage } from './storage/browser';
 import { createPrefsStore } from './storage/prefs';
+import { installHistory } from './ui/history';
 import { createSavedScenarios } from './ui/saved';
 import { createCompareController } from './ui/compare/controller';
 import { CompareScreen } from './ui/compare/CompareScreen';
@@ -60,6 +61,9 @@ export function App(props: { fetchImpl?: typeof fetch; store?: EditorStore; clie
     window.addEventListener('pagehide', dispose);
     return () => window.removeEventListener('pagehide', dispose);
   }, [previewClient]);
+
+  // Browser Back and Forward move between the Plan, Game view, Compare and Run sheet screens.
+  useEffect(() => installHistory(store), [store]);
 
   // The Motion toggle reaches the stylesheet through data-motion on the root element (tokens.css).
   useEffect(() => {

@@ -28,6 +28,12 @@ export function populationChange(baseline: Scenario, candidate: Scenario): Popul
   return { changed: details.length > 0, baselineCount: total(baseline), candidateCount: total(candidate), details };
 }
 
+/** True when both plans have the same cohorts: ids, counts, windows, arrival patterns and routes. Order of the cohorts does not matter. */
+export function sameCohorts(baseline: Scenario, candidate: Scenario): boolean {
+  const key = (scenario: Scenario): string => JSON.stringify([...scenario.cohorts].sort((a, b) => byCodeUnit(a.id, b.id)).map((c) => [c.id, c.count, c.startMs, c.endMs, c.arrivals, c.route]));
+  return key(baseline) === key(candidate);
+}
+
 type Trace = NonNullable<ReplaySelection['baseline']['trace']>;
 
 function waitsAndJourneys(trace: Trace): Map<string, { arrivalMs: number; cohortId: string; waitMs: number | null; journeyMs: number | null }> {

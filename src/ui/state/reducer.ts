@@ -237,11 +237,15 @@ function freshId(prefix: string, taken: string[]): string {
 function withDefaultPicks(state: EditorState): EditorState['compare'] {
   const open = (key: TabKey | null): key is TabKey => key !== null && state.tabKeys.includes(key);
   const { baselineKey, candidateKey } = state.compare;
-  if (open(baselineKey) && open(candidateKey)) return state.compare;
+  if (open(baselineKey) && open(candidateKey) && (baselineKey !== candidateKey || state.tabKeys.length === 1)) return state.compare;
   const first = state.tabKeys[0] as TabKey;
   const current = state.tabKeys[state.currentIndex] as TabKey;
   const other = current !== first ? current : (state.tabKeys.find((key) => key !== first) ?? first);
-  return { ...state.compare, baselineKey: open(baselineKey) ? baselineKey : first, candidateKey: open(candidateKey) ? candidateKey : other };
+  const baseline = open(baselineKey) ? baselineKey : first;
+  // Both picks on one tab, while another tab is open, would leave nothing to compare.
+  const keptCandidate = open(candidateKey) && candidateKey !== baseline ? candidateKey : null;
+  const fallback = other !== baseline ? other : (state.tabKeys.find((key) => key !== baseline) ?? baseline);
+  return { ...state.compare, baselineKey: baseline, candidateKey: keptCandidate ?? fallback };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -318,6 +322,86 @@ function travel(state: EditorState, direction: 'undo' | 'redo'): EditorState {
   };
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// Placing an imported or opened scenario. A scenario made from an import, from the blank start or from a file gets its own id, so two
+// separately made events are two saved entries. A second scenario opened beside the first becomes a tab, up to the three tabs the
+// community fair opens; at that limit it replaces the current tab as before.
+
+/** The most scenario tabs open at once: the three of the community fair. */
+export const MAX_OPEN_SCENARIOS = 3;
+
+/** The empty scenario of the landing screen that nothing has replaced yet. */
+function isPlaceholder(state: EditorState): boolean {
+  return state.scenarios.length === 1 && state.scenario.id === 'blank' && state.scenario.stations.length === 0 && state.scenario.cohorts.length === 0;
+}
+
+/** scenario-1, scenario-2, ...: the first id that no open tab, tab key or saved scenario uses. */
+function freshScenarioId(state: EditorState): string {
+  const taken = new Set<string>([...state.scenarios.map((s) => s.id), ...state.tabKeys, ...state.storage.saved.map((s) => s.id)]);
+  for (let n = 1; ; n += 1) {
+    const id = `scenario-${n}`;
+    if (!taken.has(id)) return id;
+  }
+}
+
+/** JSON with every object's keys sorted, so two scenarios with the same content give the same text whatever order their keys were built in. */
+function sortedJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(sortedJson).join(',')}]`;
+  if (typeof value === 'object' && value !== null) {
+    const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    return `{${entries.map(([key, item]) => `${JSON.stringify(key)}:${sortedJson(item)}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+/** The content the scenario hash covers (every field except id, revision, title and notes; stations, cohorts and blocked cells in a fixed order). */
+function contentKey(s: Scenario): string {
+  const byId = <T extends { id: string }>(list: T[]): T[] => [...list].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const blockedCells = [...s.layout.blockedCells].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return sortedJson({ ...s, id: '', revision: 0, title: '', notes: '', stations: byId(s.stations), cohorts: byId(s.cohorts), layout: { ...s.layout, blockedCells } });
+}
+
+function selectTab(state: EditorState, index: number): EditorState {
+  if (index === state.currentIndex || index < 0 || index >= state.scenarios.length) return state;
+  return {
+    ...state, currentIndex: index, scenario: state.scenarios[index] as Scenario, hash: state.hashes[index] ?? null,
+    selection: { kind: 'none' }, drag: null,
+  };
+}
+
+function placeIncoming(state: EditorState, incoming: Scenario, kind: 'import' | 'open', hash: string | undefined): EditorState {
+  const placeholder = isPlaceholder(state);
+  const adds = !placeholder && state.scenarios.length < MAX_OPEN_SCENARIOS;
+  if (kind === 'open' && adds) {
+    const content = contentKey(incoming);
+    const same = state.scenarios.findIndex((s) => s.id === incoming.id && contentKey(s) === content);
+    if (same >= 0) return selectTab(state, same);
+  }
+  const savedClash = state.storage.saved.some((s) => s.id === incoming.id && (hash === undefined || s.hash !== hash));
+  const brandNew = kind === 'import' && (placeholder || adds);
+  const openClash = adds && state.scenarios.some((s) => s.id === incoming.id);
+  const scenario: Scenario = brandNew || openClash || (kind === 'open' && savedClash) ? { ...incoming, id: freshScenarioId(state) } : incoming;
+  if (!adds) return commit(state, scenario, { force: true });
+  let key = scenario.id;
+  for (let n = 2; state.tabKeys.includes(key); n += 1) key = `${scenario.id}-${n}`;
+  const { baselineKey, candidateKey } = state.compare;
+  return {
+    ...state,
+    scenarios: [...state.scenarios, scenario],
+    tabKeys: [...state.tabKeys, key],
+    currentIndex: state.scenarios.length,
+    scenario,
+    hashes: [...state.hashes, null],
+    hash: null,
+    past: [...state.past, []],
+    future: [...state.future, []],
+    results: [...state.results, { status: 'none' }],
+    selection: { kind: 'none' },
+    drag: null,
+    // Two picks on the one old tab would leave Compare with nothing to compare: the new tab becomes the candidate.
+    compare: baselineKey !== null && baselineKey === candidateKey ? { ...state.compare, candidateKey: key } : state.compare,
+  };
+}
 function withResult(state: EditorState, tabIndex: number, value: ResultsState): EditorState {
   return { ...state, results: setTab(state.results, tabIndex, value) };
 }
@@ -388,7 +472,7 @@ export function reduce(state: EditorState, action: EditorAction): EditorState {
     case 'import/apply':
     case 'scenario/open': {
       const incoming = action.type === 'import/apply' ? action.candidate : action.scenario;
-      const next = commit(state, incoming, { force: true });
+      const next = placeIncoming(state, incoming, action.type === 'import/apply' ? 'import' : 'open', action.type === 'scenario/open' ? action.hash : undefined);
       const closed = { open: false, preview: null, busy: false, message: null };
       if (action.type === 'import/apply') return { ...next, selection: selectionAfter(state, next.scenario), importDialog: closed };
       return next === state ? state : { ...next, selection: selectionAfter(state, next.scenario) };
@@ -426,11 +510,7 @@ export function reduce(state: EditorState, action: EditorAction): EditorState {
     case 'compare/restore':
       return { ...state, compare: { ...state.compare, running: false, progress: null, loadingReplication: null, comparison: null, restored: action.summary, message: null } };
     case 'scenario/select-tab': {
-      if (action.index === state.currentIndex || action.index < 0 || action.index >= state.scenarios.length) return state;
-      return {
-        ...state, currentIndex: action.index, scenario: state.scenarios[action.index] as Scenario, hash: state.hashes[action.index] ?? null,
-        selection: { kind: 'none' }, drag: null,
-      };
+      return selectTab(state, action.index);
     }
     case 'undo':
     case 'redo':
