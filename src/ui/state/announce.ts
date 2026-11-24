@@ -26,6 +26,8 @@ export function announcement(prev: EditorState, action: EditorAction, next: Edit
       const n = prev.scenario.layout.blockedCells.length - next.scenario.layout.blockedCells.length;
       return n <= 0 ? null : `Removed ${n} blocked ${n === 1 ? 'cell' : 'cells'}.`;
     }
+    case 'scenario/try-change':
+      return next === prev ? null : `Opened "${next.scenario.title}", an editable copy. "${prev.scenario.title}" stays as it is. Compare has the original as baseline and the copy as candidate.`;
     case 'run/blocked':
       return action.message;
     case 'run/finished': {

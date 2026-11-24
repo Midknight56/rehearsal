@@ -90,6 +90,7 @@ export type EditorAction =
   | { type: 'import/preview'; preview: ImportPreview | null }
   | { type: 'screen/set'; screen: EditorState['screen'] }
   | { type: 'scenario/select-tab'; index: number }
+  | { type: 'scenario/try-change'; /** The tab the copy takes when three plans are open; never the tab it is copied from. */ replaceIndex?: number }
   | { type: 'undo' }
   | { type: 'redo' }
   | { type: 'drag/start' | 'drag/move' | 'drag/end' | 'drag/cancel'; id: string; cell: [number, number] }

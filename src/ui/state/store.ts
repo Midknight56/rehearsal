@@ -52,7 +52,8 @@ export function createEditorStore(deps: StoreDeps): EditorStore {
 
   function dispatch(input: EditorAction): void {
     const action: EditorAction = input.type === 'run/result' && input.completedAt === undefined ? { ...input, completedAt: deps.now() } : input;
-    if (action.type === 'scenario/select-tab' && (state.run.status === 'running' || state.run.status === 'cancelling') && action.index !== state.currentIndex) {
+    const leavesTab = (action.type === 'scenario/select-tab' && action.index !== state.currentIndex) || action.type === 'scenario/try-change';
+    if (leavesTab && (state.run.status === 'running' || state.run.status === 'cancelling')) {
       cancelHook();
     }
     const prev = state;

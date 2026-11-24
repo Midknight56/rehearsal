@@ -402,6 +402,56 @@ function placeIncoming(state: EditorState, incoming: Scenario, kind: 'import' | 
     compare: baselineKey !== null && baselineKey === candidateKey ? { ...state.compare, candidateKey: key } : state.compare,
   };
 }
+/** The tab the copy of "Try a change" would replace when three plans are open: the last tab that is not the current one. */
+export function tryChangeReplaceIndex(state: EditorState): number | null {
+  if (isPlaceholder(state) || state.scenarios.length < MAX_OPEN_SCENARIOS) return null;
+  for (let i = state.scenarios.length - 1; i >= 0; i -= 1) if (i !== state.currentIndex) return i;
+  return null;
+}
+
+/** The title of a copy: the old title plus " (change)", cut so it stays within the 120 characters a title may have. */
+export function changeTitle(title: string): string {
+  const suffix = ' (change)';
+  return `${title.length + suffix.length > 120 ? title.slice(0, 120 - suffix.length) : title}${suffix}`;
+}
+
+/**
+ * "Try a change": an editable copy of the current plan becomes a new tab (or, with three plans open and replaceIndex given, takes
+ * another tab than the current one), the original is the Compare baseline, the copy the candidate, and the copy is current.
+ * The original tab, its undo history and its results are never touched.
+ */
+function tryChange(state: EditorState, replaceIndex: number | undefined): EditorState {
+  const source = state.currentIndex;
+  const original = state.scenario;
+  const replacing = replaceIndex !== undefined;
+  if (replacing && (replaceIndex === source || replaceIndex < 0 || replaceIndex >= state.scenarios.length || state.scenarios.length < MAX_OPEN_SCENARIOS)) return state;
+  if (!replacing && state.scenarios.length >= MAX_OPEN_SCENARIOS) return state;
+  const target = replacing ? replaceIndex : state.scenarios.length;
+  const clash = Math.max(replacing ? (state.scenarios[target]?.revision ?? 0) : 0, original.revision);
+  const copy: Scenario = { ...original, id: freshScenarioId(state), title: changeTitle(original.title), revision: clash + 1 };
+  const originalKey = state.tabKeys[source] as TabKey;
+  const others = state.tabKeys.filter((_, i) => i !== target);
+  let key = copy.id;
+  for (let n = 2; others.includes(key); n += 1) key = `${copy.id}-${n}`;
+  const put = <T,>(list: T[], value: T): T[] => (replacing ? setTab(list, target, value) : [...list, value]);
+  return {
+    ...state,
+    scenarios: put(state.scenarios, copy),
+    tabKeys: put(state.tabKeys, key),
+    currentIndex: target,
+    scenario: copy,
+    // The copy has the same content as the original, so it has the same hash (the hash leaves out id, revision, title and notes).
+    hashes: put(state.hashes, state.hashes[source] ?? null),
+    hash: state.hashes[source] ?? null,
+    past: put(state.past, []),
+    future: put(state.future, []),
+    results: put(state.results, { status: 'none' } as ResultsState),
+    selection: { kind: 'none' },
+    drag: null,
+    compare: { ...state.compare, baselineKey: originalKey, candidateKey: key },
+  };
+}
+
 function withResult(state: EditorState, tabIndex: number, value: ResultsState): EditorState {
   return { ...state, results: setTab(state.results, tabIndex, value) };
 }
@@ -512,6 +562,8 @@ export function reduce(state: EditorState, action: EditorAction): EditorState {
     case 'scenario/select-tab': {
       return selectTab(state, action.index);
     }
+    case 'scenario/try-change':
+      return tryChange(state, action.replaceIndex);
     case 'undo':
     case 'redo':
       return travel(state, action.type);

@@ -522,6 +522,26 @@ dialog::backdrop {
   color: var(--ink-muted);
 }
 
+.tradeoff {
+  margin: 0 0 12px;
+}
+
+.tradeoff table {
+  font-size: 15px;
+}
+
+.tradeoff th,
+.tradeoff td {
+  text-align: left;
+  padding: 2px 8px 2px 0;
+}
+
+.tradeoff-stale,
+.tradeoff-note {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
 .hashes p {
   font: 400 12.5px/1.4 var(--font-mono);
   word-break: break-all;

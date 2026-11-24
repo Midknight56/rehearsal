@@ -6,6 +6,7 @@ import { ArrivalsTable } from './ArrivalsTable';
 import { AssumptionsPanel } from './AssumptionsPanel';
 import { LayoutPanel } from './LayoutPanel';
 import { ScenarioTabs } from './ScenarioTabs';
+import { TryChange } from './TryChange';
 import { StationsTable } from './StationsTable';
 import { ImportDialog } from '../import/ImportDialog';
 import { Templates } from '../import/Templates';
@@ -83,6 +84,7 @@ export function PlanScreen({ store, controller, saved }: { store: EditorStore; c
         <button type="button" aria-disabled={canRedo ? undefined : 'true'} onClick={() => { if (canRedo) store.dispatch({ type: 'redo' }); }}>Redo</button>
         {canRedo ? null : <span className="muted">Nothing to redo.</span>}
         <button type="button" onClick={() => store.dispatch({ type: 'import/open' })}>Import</button>
+        <TryChange store={store} />
         <Templates />
         <OpenJson store={store} label="Open JSON" />
         <PrintControls store={store} part="workbook" />
