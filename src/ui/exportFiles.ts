@@ -42,15 +42,40 @@ export async function openPrintableComparison(store: EditorStore): Promise<void>
   store.setStatus('Opened the printable comparison in a new tab.');
 }
 
-/** Opens the run sheet of the current tab in a new tab, unless a route has no path (the 4.4 message is shown instead). */
-export async function openRunSheetTab(store: EditorStore): Promise<void> {
-  const scenario = store.getState().scenario;
+/** The run sheet of one tab: refused when a route has no path (the 4.4 message is shown instead). */
+async function openRunSheetOfTab(store: EditorStore, tabIndex: number): Promise<void> {
+  const state = store.getState();
+  const scenario = state.scenarios[tabIndex];
+  if (scenario === undefined) return;
   const blocked = blockedMessage(scenario, createPathCache(scenario).unreachable);
   if (blocked !== null) {
     store.setStatus(blocked);
     return;
   }
-  const hash = store.getState().hash ?? (await scenarioHash(scenario));
-  openHtmlInNewTab(renderRunSheet(scenario, { generatedAt: nowIso(), scenarioHash: hash, results: resultsLine(store.getState(), store.getState().currentIndex) }).html);
+  const hash = state.hashes[tabIndex] ?? (await scenarioHash(scenario));
+  openHtmlInNewTab(renderRunSheet(scenario, { generatedAt: nowIso(), scenarioHash: hash, results: resultsLine(store.getState(), tabIndex) }).html);
   store.setStatus('Opened the run sheet in a new tab.');
+}
+
+/** Opens the run sheet of the current tab in a new tab, unless a route has no path (the 4.4 message is shown instead). */
+export async function openRunSheetTab(store: EditorStore): Promise<void> {
+  await openRunSheetOfTab(store, store.getState().currentIndex);
+}
+
+/**
+ * Opens the run sheet of one compared plan. The plan must be an open tab with the id and the hash the comparison recorded;
+ * otherwise nothing is printed and the status says to run the comparison again.
+ */
+export async function openRunSheetOfComparedPlan(store: EditorStore, side: 'baseline' | 'candidate'): Promise<void> {
+  const { comparison, restored } = store.getState().compare;
+  const source = comparison ?? restored;
+  if (source === null) return;
+  const ref = source[side];
+  const state = store.getState();
+  const index = state.scenarios.findIndex((s, i) => s.id === ref.id && state.hashes[i] === ref.scenarioHash);
+  if (index < 0) {
+    store.setStatus(`Cannot print the run sheet of ${ref.title}: that plan is not open as it was compared. Run the comparison again first.`);
+    return;
+  }
+  await openRunSheetOfTab(store, index);
 }

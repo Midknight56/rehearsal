@@ -20,6 +20,8 @@ import { ExportControls } from './ExportControls';
 import { MetricCard } from './MetricCard';
 import { ModelLimits } from './ModelLimits';
 import { PickScenarios } from './PickScenarios';
+import { TradeoffSummary } from './TradeoffSummary';
+import { TryChange } from '../plan/TryChange';
 import { ReplicateSelect } from './ReplicateSelect';
 import { StationTable } from './StationTable';
 import { SlopeChart, type SlopePair } from './SlopeChart';
@@ -126,8 +128,10 @@ export function CompareScreen({ store, controller, storage, saved: savedProp, cr
           </button>
           {compare.running ? <button type="button" onClick={() => controller.cancel()}>Cancel comparison</button> : null}
           {equalPicks ? <span className="muted">Pick two different scenarios.</span> : null}
+          {state.scenarios.length === 1 ? <TryChange store={store} afterCopy={() => document.querySelector<HTMLElement>('[data-testid="run-comparison"]')?.focus()} /> : null}
         </div>
         <p data-testid="compare-status">{compareStatusText(state)}</p>
+        {view === null ? null : <TradeoffSummary view={view} stale={isCompareStale(state)} />}
         {savedComparisons.ok && savedComparisons.items.length > 0 ? (
           <ul aria-label="Saved comparisons">
             {savedComparisons.items.map((item) => (
