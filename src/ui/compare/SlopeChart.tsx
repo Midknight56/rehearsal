@@ -44,13 +44,17 @@ export function slopeSummary(pairs: SlopePair[]): string {
   return `Mean queue wait per run, baseline ${range(drawn.map((p) => p.baselineMs))}, candidate ${range(drawn.map((p) => p.candidateMs))}.`;
 }
 
-export function SlopeChart({ pairs }: { pairs: SlopePair[] }): ReactElement | null {
+/** The heading under which the paired lines sit. The pairs share random draws always; they share guests only when the cohorts are the same. */
+export const slopeHeading = (count: number, sameGuests: boolean): string =>
+  sameGuests ? `${count} paired runs, same guests in both` : `${count} paired runs, same random draws, different arrivals`;
+
+export function SlopeChart({ pairs, sameGuests = true }: { pairs: SlopePair[]; sameGuests?: boolean }): ReactElement | null {
   const drawn = drawable(pairs);
   if (drawn.length === 0) return null;
   const g = slopeGeometry(pairs);
   return (
     <figure className="chart slope-chart" data-testid="slope-chart">
-      <figcaption>{`${drawn.length} paired runs, same guests in both`}</figcaption>
+      <figcaption>{slopeHeading(drawn.length, sameGuests)}</figcaption>
       <svg viewBox={`0 0 ${g.width} ${g.height}`} aria-hidden="true" focusable="false">
         {g.ticks.map((t) => (
           <g key={t.s}>

@@ -29,7 +29,7 @@ export function PrintScreen({ store }: { store: EditorStore }): ReactElement {
   const saveHtml = (): void => {
     if (hash === null) return;
     const name = `run-sheet-${hash.slice(0, 8)}.html`;
-    downloadText(name, renderRunSheet(scenario, { generatedAt, scenarioHash: hash }).html, 'text/html');
+    downloadText(name, renderRunSheet(scenario, { generatedAt, scenarioHash: hash, results: resultsLine(state, state.currentIndex) }).html, 'text/html');
     store.setStatus(`Saved ${name}.`);
   };
 

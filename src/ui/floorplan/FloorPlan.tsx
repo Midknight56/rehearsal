@@ -27,6 +27,8 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
   const helpId = useId();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState(1);
+  // The lowest zoom Zoom out reaches: 50%, or a fit below that, so Zoom out never makes the plan bigger.
+  const [floor, setFloor] = useState(MIN_ZOOM);
   const pendingScroll = useRef<{ left: number; top: number } | null>(null);
   const panning = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
   const handlers = useStationDrag(store, drag !== null);
@@ -36,7 +38,7 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
 
   const changeZoom = (next: number, pointer?: { x: number; y: number }, exact = false): void => {
     const el = wrapperRef.current;
-    const target = exact ? next : clampZoom(next);
+    const target = exact ? next : clampZoom(next, floor);
     if (target === zoom) return;
     if (el !== null) {
       const at = pointer ?? { x: el.clientWidth / 2, y: el.clientHeight / 2 };
@@ -48,7 +50,11 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
   // The grid starts fitted to the wrapper, so every station is on the map and nothing is hidden at the right edge.
   useLayoutEffect(() => {
     const el = wrapperRef.current;
-    if (el !== null) setZoom(fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * FIT_HEIGHT_SHARE));
+    if (el !== null) {
+      const fitted = fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * FIT_HEIGHT_SHARE);
+      setZoom(fitted);
+      setFloor(Math.min(MIN_ZOOM, fitted));
+    }
     // Only on mount: later size changes are the Fit button's job.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -219,12 +225,14 @@ export function FloorPlan({ store }: { store: EditorStore }): ReactElement {
           type="button"
           onClick={() => {
             const el = wrapperRef.current;
-            changeZoom(el === null ? 1 : fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * FIT_HEIGHT_SHARE), undefined, true);
+            const fitted = el === null ? 1 : fitZoom(layout.cols, layout.rows, el.clientWidth, window.innerHeight * FIT_HEIGHT_SHARE);
+            setFloor(Math.min(MIN_ZOOM, fitted));
+            changeZoom(fitted, undefined, true);
           }}
         >
           Fit
         </button>
-        <span className="muted">Zoom {Math.round(zoom * 100)}% ({MIN_ZOOM * 100}% to {MAX_ZOOM * 100}%)</span>
+        <span className="muted">Zoom {Math.round(zoom * 100)}% ({Math.round(floor * 100)}% to {MAX_ZOOM * 100}%)</span>
       </div>
       <div
         ref={wrapperRef}

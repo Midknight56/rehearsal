@@ -17,7 +17,13 @@ export type ResultSummary = { meanWait: string; meanWaitNote: string | null; lon
 /** The three numbers of the card, as the text a person reads. */
 export function summarizeResult(result: RunResult, labelOf: (stationId: string) => string): ResultSummary {
   const m = result.metrics;
-  const longest = formatMetricValue(m.queues.maxLength);
+  // The longest single line: the largest maxQueueLength of one station. metrics.queues.maxLength is the peak of all queues added together, which is not a line anyone stands in.
+  let longestStation: (typeof m.stations)[number]['maxQueueLength'] | null = null;
+  for (const s of m.stations) {
+    if (s.maxQueueLength.value === null) continue;
+    if (longestStation === null || s.maxQueueLength.value > (longestStation.value ?? 0)) longestStation = s.maxQueueLength;
+  }
+  const longest = longestStation === null ? 'n/a' : formatMetricValue(longestStation);
   let top: (typeof m.stations)[number] | null = null;
   for (const s of m.stations) {
     if (s.utilization.value === null) continue;
@@ -26,7 +32,7 @@ export function summarizeResult(result: RunResult, labelOf: (stationId: string) 
   return {
     meanWait: formatMetricValue(m.queueWait.mean),
     meanWaitNote: m.queueWait.mean.note,
-    longestLine: m.queues.maxLength.value === null ? longest : `${longest} people`,
+    longestLine: longestStation === null ? longest : `${longest} people`,
     busiest: top === null ? 'n/a' : `${labelOf(top.id)}: ${formatMetricValue(top.utilization)} busy`,
   };
 }

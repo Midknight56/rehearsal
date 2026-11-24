@@ -7,7 +7,8 @@ export const MIN_ZOOM = 0.5;
 export const MAX_ZOOM = 4;
 export const ZOOM_STEP = 1.25;
 
-export const clampZoom = (zoom: number): number => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom));
+/** loor is the lowest zoom allowed: the usual 50%, or the fitted zoom when a large grid needed less than that. */
+export const clampZoom = (zoom: number, floor: number = MIN_ZOOM): number => Math.min(MAX_ZOOM, Math.max(floor, zoom));
 
 /** The zoom that fits the whole grid into a viewport (below the 50% of the zoom buttons when a large grid needs it, so the grid is never cut off); 1 when the viewport has no size yet. */
 export function fitZoom(cols: number, rows: number, viewportW: number, viewportH: number): number {

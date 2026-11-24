@@ -5,6 +5,7 @@ import { saveErrorText } from '../comparison/labels';
 import { SAVED_SCENARIO_LIMIT } from '../comparison/summary';
 import { scenarioHash } from '../domain/hash';
 import { createScenarioStore } from '../storage/scenarios';
+import { invalidFields } from './plan/invalidFields';
 import type { EditorStore } from './state/store';
 
 export const UNREADABLE_TEXT = 'Saved scenarios could not be read; starting with none.';
@@ -12,7 +13,7 @@ export const UNREADABLE_TEXT = 'Saved scenarios could not be read; starting with
 export type SavedScenarios = {
   /** Reads the saved list into the store; announces an unreadable store once. */
   refresh(): void;
-  /** Saves the current tab; true when the write succeeded. */
+  /** Saves the current tab; true when the write succeeded. Not while a field holds a refused value. */
   save(): Promise<boolean>;
   open(id: string): boolean;
   remove(id: string): boolean;
@@ -38,6 +39,12 @@ export function createSavedScenarios(store: EditorStore, storage: Storage | null
   return {
     refresh,
     async save() {
+      // A field that shows a refused value is not in the scenario: saving now would store the old value and report success.
+      const refused = invalidFields()[0];
+      if (refused !== undefined) {
+        store.setStatus(`Not saved: ${refused.label} holds a value the model cannot run (${refused.message.replace(/\.$/, '')}). Correct it first, then save.`);
+        return false;
+      }
       const scenario = store.getState().scenario;
       const hash = store.getState().hash ?? (await scenarioHash(scenario));
       const result = scenarios.save({ id: scenario.id, title: scenario.title, savedAt: now(), hash, scenario });
@@ -57,7 +64,8 @@ export function createSavedScenarios(store: EditorStore, storage: Storage | null
         store.setStatus('That saved scenario could not be read.');
         return false;
       }
-      store.dispatch({ type: 'scenario/open', scenario: loaded.scenario });
+      const summary = store.getState().storage.saved.find((s) => s.id === id);
+      store.dispatch({ type: 'scenario/open', scenario: loaded.scenario, ...(summary === undefined ? {} : { hash: summary.hash }) });
       store.dispatch({ type: 'screen/set', screen: 'plan' });
       store.setStatus(`Opened "${loaded.scenario.title}".`);
       return true;
