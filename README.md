@@ -1,6 +1,6 @@
 # Rehearsal
 
-**Try it now: https://rehearsal.midknight-ent-llc.workers.dev** (no account). **Film: https://youtu.be/grHwjtGhHIA** (2:30).
+**Try it now: https://rehearsal.midknight-ent-llc.workers.dev** (no account). **Film: https://youtu.be/bqCUJH40Iho** (2:44).
 
 ![Rehearsal landing: the community fair replaying in the game view, with the measured result line](docs/acceptance/img/landing-preview-1920x1080.png)
 
@@ -8,9 +8,9 @@ Rehearsal is our Frankenstein entry. It stitches together a chimera of technolog
 
 Category: Frankenstein.
 
-Video: https://youtu.be/grHwjtGhHIA
+Video: https://youtu.be/bqCUJH40Iho
 
-Film guide (2:30): [0:00 the line at the door](https://youtu.be/grHwjtGhHIA?t=0), [0:22 import](https://youtu.be/grHwjtGhHIA?t=22), [0:33 Simulate](https://youtu.be/grHwjtGhHIA?t=33), [0:42 follow one guest](https://youtu.be/grHwjtGhHIA?t=42), [0:56 one more desk](https://youtu.be/grHwjtGhHIA?t=56), [1:06 the paired result](https://youtu.be/grHwjtGhHIA?t=66), [1:21 your own workbook and Try a change](https://youtu.be/grHwjtGhHIA?t=81), [1:38 the tradeoff](https://youtu.be/grHwjtGhHIA?t=98), [1:50 run sheet for either plan](https://youtu.be/grHwjtGhHIA?t=110), [2:01 how Kiro built it](https://youtu.be/grHwjtGhHIA?t=121).
+Film guide (2:44): [0:00 the line at the door](https://youtu.be/bqCUJH40Iho?t=0), [0:22 import](https://youtu.be/bqCUJH40Iho?t=22), [0:33 Simulate](https://youtu.be/bqCUJH40Iho?t=33), [0:42 follow one guest](https://youtu.be/bqCUJH40Iho?t=42), [0:56 one more desk](https://youtu.be/bqCUJH40Iho?t=56), [1:06 the paired result](https://youtu.be/bqCUJH40Iho?t=66), [1:21 your own workbook and Try a change](https://youtu.be/bqCUJH40Iho?t=81), [1:38 the tradeoff](https://youtu.be/bqCUJH40Iho?t=98), [1:50 run sheet for either plan](https://youtu.be/bqCUJH40Iho?t=110), [2:01 how Kiro built it](https://youtu.be/bqCUJH40Iho?t=121), [2:25 a real spec, hook and steering file from the .kiro folder](https://youtu.be/bqCUJH40Iho?t=145).
 
 ## Judging criteria at a glance
 
