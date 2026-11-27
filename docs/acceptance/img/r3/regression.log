@@ -53,12 +53,12 @@ Running 59 tests using 1 worker
 [2/59] [chromium] › tests\e2e\acceptance-shots.spec.ts:24:1 › screenshot: the blocked-route message
 [3/59] [chromium] › tests\e2e\acceptance-shots.spec.ts:37:1 › screenshot: the sprite-cap banner
 [4/59] [chromium] › tests\e2e\acceptance-shots.spec.ts:53:3 › reduced motion › screenshot: the control order with reduced motion
-[5/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:12:5 › round 2 blind test fixes › first line on first screen (haiku2, sonnet2, sonnet3) › BT-R2-1 the first line on the first screen says what the app is for
-[6/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:27:5 › round 2 blind test fixes › Simulate button near top of Plan page (haiku2, sonnet2, sonnet3) › BT-R2-2 Simulate button is visible near the top of the Plan page without scrolling
-[7/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:42:5 › round 2 blind test fixes › Run blocked banner clears once fault is fixed (sonnet3) › BT-R2-3 fixing a blocked route clears the Run blocked banner
-[8/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:61:5 › round 2 blind test fixes › Run blocked banner clears once fault is fixed (sonnet3) › BT-R2-4 fixing an invalid field clears the Run blocked banner
-[9/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:83:5 › round 2 blind test fixes › floor plan labels do not overlap paths or station icons (haiku2) › BT-R2-5 floor plan labels do not overlap station icons or walking paths
-[10/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:146:5 › round 2 blind test fixes › Blocked cells input visible labels (sonnet2) › BT-R2-6 Blocked cells Add cell inputs have visible placeholders for sighted users
+[5/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:12:5 › round 2 blind test fixes › first line on first screen (tester F, tester D, tester E) › BT-R2-1 the first line on the first screen says what the app is for
+[6/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:27:5 › round 2 blind test fixes › Simulate button near top of Plan page (tester F, tester D, tester E) › BT-R2-2 Simulate button is visible near the top of the Plan page without scrolling
+[7/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:42:5 › round 2 blind test fixes › Run blocked banner clears once fault is fixed (tester E) › BT-R2-3 fixing a blocked route clears the Run blocked banner
+[8/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:61:5 › round 2 blind test fixes › Run blocked banner clears once fault is fixed (tester E) › BT-R2-4 fixing an invalid field clears the Run blocked banner
+[9/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:83:5 › round 2 blind test fixes › floor plan labels do not overlap paths or station icons (tester F) › BT-R2-5 floor plan labels do not overlap station icons or walking paths
+[10/59] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:146:5 › round 2 blind test fixes › Blocked cells input visible labels (tester D) › BT-R2-6 Blocked cells Add cell inputs have visible placeholders for sighted users
 [11/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:14:5 › round 3 at 360x640 › R3 floor plan text is at least 12 screen pixels after Fit
 [12/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:28:5 › round 3 at 360x640 › R3 scenario choices explain that they switch the plan without running a comparison
 [13/59] [chromium] › tests\e2e\blind-test-fixes-r3.spec.ts:40:5 › round 3 at 360x640 › R3 route warns while typing and clears when corrected

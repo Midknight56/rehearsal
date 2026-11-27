@@ -49,5 +49,5 @@ Running 1 test using 1 worker
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 
-[1/1] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:27:5 › round 2 blind test fixes › Simulate button near top of Plan page (haiku2, sonnet2, sonnet3) › BT-R2-2 Simulate button is visible near the top of the Plan page without scrolling
+[1/1] [chromium] › tests\e2e\blind-test-fixes-r2.spec.ts:27:5 › round 2 blind test fixes › Simulate button near top of Plan page (tester F, tester D, tester E) › BT-R2-2 Simulate button is visible near the top of the Plan page without scrolling
   1 passed (6.1s)

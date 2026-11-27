@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { openFair } from './helpers';
 
-// Blind test fixes, round 2 (2026-11-21): what haiku2, sonnet2 and sonnet3 reported for Rehearsal.
+// Blind test fixes, round 2 (2026-11-21): what tester F, tester D and tester E reported for Rehearsal.
 // docs/acceptance/blind-test-fixes-2026-11-21.md lists every report and its state.
 
 const DESKTOP = { width: 1920, height: 1080 };
 const LAPTOP = { width: 1440, height: 900 };
 
 test.describe('round 2 blind test fixes', () => {
-  test.describe('first line on first screen (haiku2, sonnet2, sonnet3)', () => {
+  test.describe('first line on first screen (tester F, tester D, tester E)', () => {
     test('BT-R2-1 the first line on the first screen says what the app is for', async ({ page }) => {
       await page.goto('/');
       const intro = page.locator('.landing-intro');
@@ -21,7 +21,7 @@ test.describe('round 2 blind test fixes', () => {
     });
   });
 
-  test.describe('Simulate button near top of Plan page (haiku2, sonnet2, sonnet3)', () => {
+  test.describe('Simulate button near top of Plan page (tester F, tester D, tester E)', () => {
     test.use({ viewport: DESKTOP });
 
     test('BT-R2-2 Simulate button is visible near the top of the Plan page without scrolling', async ({ page }) => {
@@ -36,7 +36,7 @@ test.describe('round 2 blind test fixes', () => {
     });
   });
 
-  test.describe('Run blocked banner clears once fault is fixed (sonnet3)', () => {
+  test.describe('Run blocked banner clears once fault is fixed (tester E)', () => {
     test.use({ viewport: DESKTOP });
 
     test('BT-R2-3 fixing a blocked route clears the Run blocked banner', async ({ page }) => {
@@ -77,7 +77,7 @@ test.describe('round 2 blind test fixes', () => {
     });
   });
 
-  test.describe('floor plan labels do not overlap paths or station icons (haiku2)', () => {
+  test.describe('floor plan labels do not overlap paths or station icons (tester F)', () => {
     test.use({ viewport: LAPTOP });
 
     test('BT-R2-5 floor plan labels do not overlap station icons or walking paths', async ({ page }) => {
@@ -142,7 +142,7 @@ test.describe('round 2 blind test fixes', () => {
     });
   });
 
-  test.describe('Blocked cells input visible labels (sonnet2)', () => {
+  test.describe('Blocked cells input visible labels (tester D)', () => {
     test('BT-R2-6 Blocked cells Add cell inputs have visible placeholders for sighted users', async ({ page }) => {
       await openFair(page);
       const inputX = page.getByLabel('Blocked cell x');

@@ -57,7 +57,7 @@ async function cutText(page: Page, selector: string): Promise<string[]> {
   }, selector);
 }
 
-test.describe('servers 0 (sonnet-a, sonnet-b)', () => {
+test.describe('servers 0 (tester A, tester B)', () => {
   test.use({ viewport: DESKTOP });
 
   test('BT1 after a run, Servers 0 hides the old results and Simulate never says Run complete', async ({ page }) => {
@@ -96,7 +96,7 @@ test.describe('servers 0 (sonnet-a, sonnet-b)', () => {
   });
 });
 
-test.describe('phone tables (sonnet-a, sonnet-b)', () => {
+test.describe('phone tables (tester A, tester B)', () => {
   test.use({ viewport: PHONE });
 
   test('BT3 Arrivals and Stations fit inside the phone screen', async ({ page }) => {
@@ -140,7 +140,7 @@ test.describe('phone tables (sonnet-a, sonnet-b)', () => {
   });
 });
 
-test.describe('count 999999 (sonnet-a)', () => {
+test.describe('count 999999 (tester A)', () => {
   test.use({ viewport: DESKTOP });
   test('BT7 the count box shows all six digits of 999999', async ({ page }) => {
     await openFair(page);
@@ -152,7 +152,7 @@ test.describe('count 999999 (sonnet-a)', () => {
   });
 });
 
-test.describe('Compare order (sonnet-a, sonnet-b)', () => {
+test.describe('Compare order (tester A, tester B)', () => {
   test.use({ viewport: DESKTOP });
   test('BT8 Compare starts with the plain fair as baseline and reads like the landing sentence', async ({ page }) => {
     await page.goto('/');
@@ -167,7 +167,7 @@ test.describe('Compare order (sonnet-a, sonnet-b)', () => {
   });
 });
 
-test.describe('plain words (haiku, sonnet-a, sonnet-b)', () => {
+test.describe('plain words (tester C, tester A, tester B)', () => {
   test.use({ viewport: DESKTOP });
 
   test('BT9 the Plan screen says in plain words what each column means', async ({ page }) => {
@@ -222,7 +222,7 @@ test.describe('plain words (haiku, sonnet-a, sonnet-b)', () => {
 });
 
 for (const size of [PHONE, DESKTOP]) {
-  test.describe(`starting point at ${size.width} x ${size.height} (haiku, sonnet-a, sonnet-b)`, () => {
+  test.describe(`starting point at ${size.width} x ${size.height} (tester C, tester A, tester B)`, () => {
     test.use({ viewport: size });
     test('BT13 the first view of the Plan screen says what to do and leads to Simulate', async ({ page }) => {
       await openFair(page);
@@ -262,7 +262,7 @@ for (const size of [PHONE, DESKTOP]) {
   });
 }
 
-test.describe('run sheet headings (sonnet-b)', () => {
+test.describe('run sheet headings (tester B)', () => {
   test.use({ viewport: PHONE });
   test('BT15 each run sheet table title shows once', async ({ page }) => {
     await openFair(page);
