@@ -79,10 +79,14 @@ export function PlanScreen({ store, controller, saved }: { store: EditorStore; c
       <h1>{state.scenario.title}</h1>
       <ScenarioTabs store={store} />
       <div className="toolbar" role="group" aria-label="Edit">
-        <button type="button" aria-disabled={canUndo ? undefined : 'true'} onClick={() => { if (canUndo) store.dispatch({ type: 'undo' }); }}>Undo</button>
-        {canUndo ? null : <span className="muted">Nothing to undo.</span>}
-        <button type="button" aria-disabled={canRedo ? undefined : 'true'} onClick={() => { if (canRedo) store.dispatch({ type: 'redo' }); }}>Redo</button>
-        {canRedo ? null : <span className="muted">Nothing to redo.</span>}
+        <span className="edit-pair">
+          <button type="button" aria-disabled={canUndo ? undefined : 'true'} onClick={() => { if (canUndo) store.dispatch({ type: 'undo' }); }}>Undo</button>
+          {canUndo ? null : <span className="muted">Nothing to undo.</span>}
+        </span>
+        <span className="edit-pair">
+          <button type="button" aria-disabled={canRedo ? undefined : 'true'} onClick={() => { if (canRedo) store.dispatch({ type: 'redo' }); }}>Redo</button>
+          {canRedo ? null : <span className="muted">Nothing to redo.</span>}
+        </span>
         <button type="button" onClick={() => store.dispatch({ type: 'import/open' })}>Import</button>
         <TryChange store={store} />
         <Templates />
