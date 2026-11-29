@@ -1440,6 +1440,7 @@ td:has(input, select, button) {
   }
 
   #root:has(.screen-tabs) {
+    position: relative;
     height: calc(100vh - 64px);
     height: calc(100dvh - 64px);
     min-height: 0;
@@ -1491,11 +1492,11 @@ td:has(input, select, button) {
   }
 
   .tabs {
-    margin-bottom: 8px;
+    margin-bottom: 12px;
   }
 
   .toolbar {
-    gap: 8px 12px;
+    gap: 12px;
     margin: 8px 0;
   }
 
